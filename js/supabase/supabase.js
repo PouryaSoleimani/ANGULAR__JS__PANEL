@@ -1,6 +1,6 @@
 (function () {
   "use strict"
-  angular.module('panel_app')
+  angular.module('app')
     .constant('SUPABASE_CONFIG', {
       URL: "https://stvzrzwafrulykxjvbwk.supabase.co",
       KEY: "sb_publishable_7anokGdUhidny_W6ddtMqA_qNCVsCib"

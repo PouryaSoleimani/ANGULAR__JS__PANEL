@@ -1,4 +1,4 @@
 (function () {
   "use strict"
-  angular.module('panel_app', ['ngRoute'])
+  angular.module('app', ['ngRoute'])
 })()

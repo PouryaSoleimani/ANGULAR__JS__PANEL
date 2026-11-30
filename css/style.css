@@ -1,0 +1,10 @@
+.toast {
+  transition: right 400ms ease;
+  &.outside {
+    right: -320px;
+  }
+}
+
+.JetBrains_Mono {
+  font-family: "JetBrains Mono";
+}

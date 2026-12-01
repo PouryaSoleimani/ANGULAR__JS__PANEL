@@ -18,12 +18,16 @@
     <script src="./js/modules/app.module.js"></script>
     <script src="./js/supabase/supabase.js"></script>
     <script src="./js/controllers/home.controller.js"></script>
+    <script src="./js/controllers/about.controller.js"></script>
   </head>
 
   <body ng-app="app">
-    <div class="header bg-black py-4 fixed top-0 left-0 right-0 text-white px-16 font-semibold flex items-center justify-around">
-      <a href="/home">HOME</a>
+    <!-- HEADER -->
+    <div class="header bg-black py-4 fixed top-0 left-0 right-0 text-white px-16 font-semibold flex items-center justify-center gap-4">
+      <a href="#/home">HOME</a>
+      <a href="#/about">ABOUT</a>
     </div>
-    <div ng-view></div>
+    <!-- MAIN CONTENT -->
+    <main ng-view></main>
   </body>
 </html>

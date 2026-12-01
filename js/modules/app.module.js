@@ -6,8 +6,12 @@
     $locationProvider.hashPrefix("")
     $routeProvider
       .when("/home", {
-        templateUrl: "home.html",
+        templateUrl: "/html/home.html",
         controller: "HomeController",
+      })
+      .when('/about', {
+        templateUrl: '/html/about.html',
+        controller: "AboutController"
       })
       .otherwise({
         redirectTo: "/home",

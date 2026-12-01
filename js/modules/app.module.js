@@ -1,4 +1,10 @@
 (function () {
   "use strict"
-  angular.module('app', ['ngRoute'])
+  var app = angular.module('app', ['ngRoute']);
+  app.config(["$routeProvider", function ($routeProvider) {
+    $routeProvider.when('/about', {
+      templateUrl: './../html/HOME.html',
+      controller: 'HomeController'
+    });
+  }])
 })()

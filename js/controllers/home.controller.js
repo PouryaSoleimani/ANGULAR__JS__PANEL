@@ -1,8 +1,8 @@
 (function () {
   "use strict"
   angular.module('app').controller('HomeController', [
-    '$scope', '$location', 'supabaseClient',
-    function ($scope, $location, supabaseClient) {
+    '$scope', '$location', 'supabaseClient', '$routeParams',
+    function ($scope, $location, supabaseClient, routeParams) {
       $scope.vm = {}
 
       $scope.init = function () {

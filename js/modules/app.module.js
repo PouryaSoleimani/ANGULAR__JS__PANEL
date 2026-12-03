@@ -14,6 +14,10 @@
           templateUrl: '/html/about.html',
           controller: "AboutController"
         })
+        .when("/blogs", {
+          templateUrl: '/html/blogs.html',
+          controller : 'BlogsController'
+        })
         .otherwise({
           redirectTo: "/home",
         })

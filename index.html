@@ -19,13 +19,18 @@
     <script src="./js/supabase/supabase.js"></script>
     <script src="./js/controllers/home.controller.js"></script>
     <script src="./js/controllers/about.controller.js"></script>
-    <script src="./directives/header/header.js"></script>
-    <script src="./directives/button/button.js"></script>
+    <script src="./js/controllers/blogs.controller.js"></script>
+    <script src="./directives/header/header.component.js"></script>
+    <script src="./directives/button/button.component.js"></script>
+    <script src="./directives/sidebar/sidebar.component.js"></script>
   </head>
 
   <body ng-app="app">
     <header-directive></header-directive>
-    <!-- MAIN CONTENT -->
-    <main ng-view></main>
+    <div class="full__container">
+      <sidebar-component></sidebar-component>
+      <!-- MAIN CONTENT -->
+      <main ng-view></main>
+    </div>
   </body>
 </html>

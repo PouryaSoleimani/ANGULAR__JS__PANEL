@@ -1,6 +1,8 @@
 :root {
   --stroke: #ececec;
 }
+
+// ------------------------------------------------------------------
 .toast {
   transition: right 400ms ease;
   &.outside {
@@ -55,6 +57,10 @@ button {
   font-family: "JetBrains Mono";
   &:hover {
     background-color: color-mix(in srgb, var(--bg) 70%, rgba(255, 255, 255, 0.516) 30%);
+  }
+
+  &.full {
+    width: 100%;
   }
 }
 
@@ -140,9 +146,11 @@ aside {
     .modal__header {
       padding: 10px;
       display: grid;
+      grid-template-columns: 1fr auto;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 2px solid lightgray;
+      border-bottom: 2px solid var(--stroke);
+      
 
       button {
         --bg: rgb(185, 53, 53);
@@ -153,7 +161,6 @@ aside {
 
     .modal__body {
       padding: 10px;
-      min-height: 300px;
     }
   }
 }
@@ -177,4 +184,22 @@ input {
 .input__groups {
   padding-bottom: 24px;
   border-bottom: 3px solid var(--stroke);
+}
+
+.bottom__hint {
+  margin-block: 16px 8px;
+  text-align: center;
+  width: 100%;
+  display: block;
+
+  .sign__up__link {
+    color: cornflowerblue;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+    }
+  }
 }

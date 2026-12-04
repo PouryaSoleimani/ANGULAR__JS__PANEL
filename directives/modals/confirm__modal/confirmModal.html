@@ -8,7 +8,9 @@
       <h4>Are you sure to Logout?</h4>
     </div>
     <div class="modal__footer">
-      <button class="btn danger__btn">Logout</button>
+      <button ng-click="$ctrl.logoutHandler()" class="btn danger__btn">
+        Logout
+      </button>
       <button ng-click="$ctrl.closeModal()" class="btn outline__btn">
         Cancel
       </button>

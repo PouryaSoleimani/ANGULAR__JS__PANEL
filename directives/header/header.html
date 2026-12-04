@@ -12,8 +12,12 @@
   </div>
   <!-- LOGIN AND REGISTER BUTTONS -->
   <div class="right" ng-if="!userInfos.isUserLoggedIn">
-    <btn text="Login" ng-click="$ctrl.showModal("login__modal")" variant="darkgreen"></btn>
-    <btn text="Register" variant="#303030"></btn>
+    <btn
+      text="Login"
+      ng-click="$ctrl.showModal('login__modal')"
+      variant="oklch(68.5% 0.169 237.323)"
+    ></btn>
+    <btn text="Register" variant="oklch(62.7% 0.194 149.214)"></btn>
   </div>
   <!-- USER INFOS BOX -->
   <div ng-if="userInfos.isUserLoggedIn" class="right user__box">

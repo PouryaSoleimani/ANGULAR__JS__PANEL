@@ -30,6 +30,10 @@ body {
   font-weight: 600;
   background-color: #eee;
   overflow-y: hidden;
+
+  button {
+    font-family: inherit;
+  }
 }
 
 .content {

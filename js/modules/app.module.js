@@ -35,7 +35,7 @@
     "userInfos",
     function (userInfos) {
       var _userInfos = JSON.parse(localStorage.getItem("user_infos"));
-      if (!userInfos) return;
+      if (!_userInfos) return;
       console.log("APP.RUN", { userInfos });
       userInfos.isUserLoggedIn = _userInfos.isUserLoggedIn;
       userInfos.username = _userInfos.username;

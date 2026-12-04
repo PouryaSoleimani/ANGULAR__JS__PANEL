@@ -113,9 +113,21 @@ aside {
   opacity: 0;
   visibility: hidden;
   transition: opacity 400ms ease;
+  display: grid;
+  align-items: center;
+  justify-content: center;
 
   &.modal__open {
     opacity: 1;
     visibility: visible;
+  }
+
+  .modal__content {
+    background: white;
+    width: 400px;
+    max-width: calc(100% - 32px);
+    border-radius: 12px;
+    padding: 20px;
+    outline: 6px solid #ffffff30;
   }
 }

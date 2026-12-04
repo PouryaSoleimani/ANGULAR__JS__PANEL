@@ -1,5 +1,9 @@
 :root {
   --stroke: #ececec;
+  --danger: oklch(51.4% 0.222 16.935);
+  --danger-light: oklch(96.9% 0.015 12.422);
+  --success: oklch(59.6% 0.145 163.225);
+  --success-light: oklch(97.9% 0.021 166.113);
 }
 
 // ------------------------------------------------------------------
@@ -56,11 +60,22 @@ button {
   font-size: 13px;
   font-family: "JetBrains Mono";
   &:hover {
-    background-color: color-mix(in srgb, var(--bg) 70%, rgba(255, 255, 255, 0.516) 30%);
+    background-color: color-mix(
+      in srgb,
+      var(--bg) 70%,
+      rgba(255, 255, 255, 0.516) 30%
+    );
   }
 
   &.full {
     width: 100%;
+  }
+
+  &.disabled {
+    background-color: #ccc;
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
   }
 }
 
@@ -114,7 +129,7 @@ aside {
 .modal__wrapper {
   position: absolute;
   inset: 0;
-  background-color: #00000030;
+  background-color: #0000007f;
   backdrop-filter: blur(3px);
   max-height: 100vh;
   overflow: hidden;
@@ -150,7 +165,6 @@ aside {
       align-items: center;
       justify-content: space-between;
       border-bottom: 2px solid var(--stroke);
-      
 
       button {
         --bg: rgb(185, 53, 53);
@@ -168,12 +182,54 @@ aside {
 .form__group {
   display: grid;
   gap: 6px;
+  position: relative;
+
+  .error {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    background-color: var(--danger);
+    color: white;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-family: "Fira Code";
+  }
+
+  .eye {
+    cursor: pointer;
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(2.5px);
+    i {
+      font-size: 24px;
+      color: gray;
+    }
+  }
 }
 
 input {
   border: 2px solid var(--stroke);
   padding: 4px 8px;
   border-radius: 6px;
+
+  &:active,
+  &:focus-visible {
+    border-color: var(--stroke);
+    outline: none;
+  }
+
+  &.invalid {
+    border-color: var(--danger);
+    background-color: var(--danger-light);
+  }
+
+  &.valid {
+    border-color: var(--success);
+    background-color: var(--success-light);
+  }
 }
 
 .login__form {
@@ -181,9 +237,20 @@ input {
   gap: 12px;
 }
 
+.login__btn {
+  width: 100%;
+  background-color: oklch(54.6% 0.245 262.881);
+  color: white;
+  &:hover {
+    background-color: oklch(64.927% 0.18675 263.232);
+  }
+}
+
 .input__groups {
   padding-bottom: 24px;
   border-bottom: 3px solid var(--stroke);
+  display: grid;
+  gap: 12px;
 }
 
 .bottom__hint {
@@ -202,4 +269,16 @@ input {
       text-underline-offset: 4px;
     }
   }
+}
+
+.bottom__error {
+  background-color: var(--danger-light);
+  color: var(--danger);
+  border-left: 3px solid var(--danger);
+  padding: 4px 6px;
+  width: 100%;
+  display: block;
+  margin-block: 8px;
+  font-size: 12px;
+  border-radius: 0 4px 4px 0;
 }

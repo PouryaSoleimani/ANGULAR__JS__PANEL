@@ -5,20 +5,74 @@
       <button ng-click="$ctrl.closeModal()">CLOSE</button>
     </div>
     <div class="modal__body">
-      <form class="login__form" novalidate>
+      <form
+        name="LoginForm"
+        ng-submit="$ctrl.submitHandler(LoginForm)"
+        ng-valid="(!LoginForm.phonenumber.$pristine  && LoginForm.phonenumber.$valid) && (!LoginForm.password.$pristine  && LoginForm.password.$valid) "
+        class="login__form"
+        novalidate
+      >
         <div class="input__groups">
           <div class="form__group">
             <label for="phonenumber">Phone Number</label>
-            <input name="phonenumber" type="text" placeholder="" />
+            <input
+              ng-required="true"
+              ng-minlength="5"
+              ng-model="formObject.phoneNumber"
+              ng-pattern="/^09[0-9]{9}$/"
+              name="phonenumber"
+              type="text"
+              data-error="LoginForm.phoneNumber.$error"
+              placeholder=""
+              ng-class="{
+                 'invalid': !LoginForm.phonenumber.$pristine  && LoginForm.phonenumber.$invalid, 
+                 'valid': !LoginForm.phonenumber.$pristine  && LoginForm.phonenumber.$valid 
+                }"
+            />
+            <span
+              class="error"
+              ng-show="!LoginForm.phonenumber.$pristine && LoginForm.phonenumber.$invalid"
+              >Phone Number Invalid</span
+            >
           </div>
           <div class="form__group">
             <label for="password">Password</label>
-            <input name="password" type="password" placeholder="" />
+            <input
+              id="password_input"
+              ng-required="true"
+              ng-minlength="5"
+              ng-model="formObject.password"
+              name="password"
+              type="password"
+              placeholder=""
+              ng-class="{
+                'invalid': !LoginForm.password.$pristine  && LoginForm.password.$invalid, 
+                'valid': !LoginForm.password.$pristine  && LoginForm.password.$valid 
+               }"
+            />
+            <span class="eye show" ng-click="$ctrl.passwordShowToggler()">
+              <i ng-if="!vm.showPassword" class="ph ph-eye"></i>
+              <i ng-if="vm.showPassword" class="ph ph-eye-slash"></i>
+            </span>
+            <span
+              class="error"
+              ng-show="!LoginForm.password.$pristine && LoginForm.password.$invalid"
+              >Password Invalid</span
+            >
           </div>
         </div>
-        <btn text="Login" variant="oklch(54.6% 0.245 262.881)" color="white" size="full"></btn>
+        <button
+          ng-disabled="loginForm.$invalid"
+          class="login__btn"
+          ng-class="{'disabled': LoginForm.$invalid}"
+        >
+          Login
+        </button>
       </form>
-      <small class="bottom__hint"> No Account? <span class="sign__up__link">Sign Up</span> </small>
+      <span class="bottom__error" ng-if="vm.isShowFormError">User Didn't Found</span>
+      <small class="bottom__hint">
+        No Account? <span class="sign__up__link">Sign Up</span>
+      </small>
     </div>
   </div>
 </div>

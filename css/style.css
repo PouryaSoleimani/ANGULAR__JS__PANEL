@@ -1,3 +1,6 @@
+:root {
+  --stroke: #ececec;
+}
 .toast {
   transition: right 400ms ease;
   &.outside {
@@ -153,4 +156,25 @@ aside {
       min-height: 300px;
     }
   }
+}
+
+.form__group {
+  display: grid;
+  gap: 6px;
+}
+
+input {
+  border: 2px solid var(--stroke);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.login__form {
+  display: grid;
+  gap: 12px;
+}
+
+.input__groups {
+  padding-bottom: 24px;
+  border-bottom: 3px solid var(--stroke);
 }

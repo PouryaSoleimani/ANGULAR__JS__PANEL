@@ -1,8 +1,10 @@
 angular.module("app").component("confirmModal", {
   templateUrl: "/directives/modals/confirm__modal/confirmModal.html",
-  controller: function ($scope) {
+
+  controller: function (ModalService) {
     var $ctrl = this;
-    $scope.vm = {};
-    console.log("CONFIRM MODAL");
+    $ctrl.closeModal = function () {
+      ModalService.close("confirm__modal");
+    };
   },
 });

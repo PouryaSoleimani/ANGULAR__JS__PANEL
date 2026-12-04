@@ -20,7 +20,6 @@ angular.module("app").component("loginModal", {
 
       if (!isUserExist) {
         $scope.vm.isShowFormError = true;
-        console.log({ form2: $scope.formObject });
       } else {
         $scope.vm.isShowFormError = false;
         LoginForm.$setPristine();

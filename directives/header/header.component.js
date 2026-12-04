@@ -5,7 +5,6 @@ angular.module("app").component("headerComponent", {
     $scope.userInfos = userInfos;
     $ctrl.showModal = function (modalID) {
       ModalService.open(modalID);
-      console.log({ modalID });
     };
   },
 });

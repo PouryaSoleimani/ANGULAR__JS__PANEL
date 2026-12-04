@@ -29,6 +29,9 @@
     border-radius: 12px;
     outline: 6px solid #ffffff30;
     z-index: 10;
+    min-height: 200px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
   }
 
   .modal__header {

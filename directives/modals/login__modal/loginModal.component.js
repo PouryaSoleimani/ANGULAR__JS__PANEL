@@ -1,7 +1,7 @@
 angular.module("app").component("loginModal", {
   templateUrl: "/directives/modals/login__modal/loginModal.html",
 
-  controller: function (ModalService, $scope, $timeout) {
+  controller: function (ModalService, $scope, $timeout, userInfos) {
     var $ctrl = this;
     $scope.vm = {
       showPassword: false,
@@ -16,7 +16,7 @@ angular.module("app").component("loginModal", {
       console.log({ form: $scope.formObject, LoginForm });
       const isUserExist =
         $scope.formObject.phoneNumber.trim() == "09375008682" &&
-        $scope.formObject.password.trim() == "12345678";
+        $scope.formObject.password.trim() == "Pourya";
 
       if (!isUserExist) {
         $scope.vm.isShowFormError = true;
@@ -28,6 +28,9 @@ angular.module("app").component("loginModal", {
         };
         LoginForm.$setPristine();
         LoginForm.$setUntouched();
+        userInfos.isUserLoggedIn = true;
+        localStorage.setItem("isUserLoggedIn", JSON.stringify(true));
+
         $timeout(function () {
           $ctrl.closeModal();
         }, 500);

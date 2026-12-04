@@ -8,8 +8,11 @@
     <a href="#/about">ABOUT</a>
     <a href="#/blogs">BLOGS</a>
   </div>
-  <div class="right">
+  <div class="right" ng-if="!isUserLoggedIn">
     <btn text="Login" ng-click="$ctrl.showModal()" variant="darkgreen"></btn>
     <btn text="Register" variant="#303030"></btn>
+  </div>
+  <div ng-if="isUserLoggedIn" class="right user__box">
+    <i class="ph-fill ph-user"></i>
   </div>
 </div>

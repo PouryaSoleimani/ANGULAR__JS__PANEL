@@ -4,6 +4,7 @@
   --danger-light: oklch(96.9% 0.015 12.422);
   --success: oklch(59.6% 0.145 163.225);
   --success-light: oklch(97.9% 0.021 166.113);
+  --foreground: #333;
 }
 
 // ------------------------------------------------------------------
@@ -281,4 +282,24 @@ input {
   margin-block: 8px;
   font-size: 12px;
   border-radius: 0 4px 4px 0;
+}
+
+.user__box {
+  border: 1px solid var(--stroke);
+  padding: 4px;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  
+  i {
+    background-color: var(--stroke);
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    color: var(--foreground);
+    display: grid;
+    align-items: center;
+    justify-content: center;
+  }
 }

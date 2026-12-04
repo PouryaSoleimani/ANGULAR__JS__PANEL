@@ -22,16 +22,23 @@
               ng-pattern="/^09[0-9]{9}$/"
               name="phonenumber"
               type="text"
-              data-error="LoginForm.phoneNumber.$error"
+              data-error="LoginForm.phonenumber.$error"
               placeholder=""
               ng-class="{
-                 'invalid': !LoginForm.phonenumber.$pristine  && LoginForm.phonenumber.$invalid, 
-                 'valid': !LoginForm.phonenumber.$pristine  && LoginForm.phonenumber.$valid 
-                }"
+                'invalid': 
+                  LoginForm.phonenumber.$invalid &&
+                 (LoginForm.$submitted || LoginForm.phonenumber.$touched),
+                'valid': 
+                  LoginForm.phonenumber.$valid &&
+                  (LoginForm.$submitted || LoginForm.phonenumber.$touched)
+              }"
             />
             <span
               class="error"
-              ng-show="!LoginForm.phonenumber.$pristine && LoginForm.phonenumber.$invalid"
+              ng-show="
+              LoginForm.phonenumber.$invalid &&
+              (LoginForm.$submitted || LoginForm.phonenumber.$touched)
+            "
               >Phone Number Invalid</span
             >
           </div>
@@ -46,9 +53,13 @@
               type="password"
               placeholder=""
               ng-class="{
-                'invalid': !LoginForm.password.$pristine  && LoginForm.password.$invalid, 
-                'valid': !LoginForm.password.$pristine  && LoginForm.password.$valid 
-               }"
+                'invalid': 
+                  LoginForm.password.$invalid &&
+                 (LoginForm.$submitted || LoginForm.password.$touched),
+                'valid': 
+                  LoginForm.password.$valid &&
+                  (LoginForm.$submitted || LoginForm.password.$touched)
+              }"
             />
             <span class="eye show" ng-click="$ctrl.passwordShowToggler()">
               <i ng-if="!vm.showPassword" class="ph ph-eye"></i>
@@ -56,7 +67,10 @@
             </span>
             <span
               class="error"
-              ng-show="!LoginForm.password.$pristine && LoginForm.password.$invalid"
+              ng-show="
+              LoginForm.password.$invalid &&
+              (LoginForm.$submitted || LoginForm.password.$touched)
+            "
               >Password Invalid</span
             >
           </div>
@@ -69,7 +83,9 @@
           Login
         </button>
       </form>
-      <span class="bottom__error" ng-if="vm.isShowFormError">User Didn't Found</span>
+      <span class="bottom__error" ng-if="vm.isShowFormError"
+        >User Didn't Found</span
+      >
       <small class="bottom__hint">
         No Account? <span class="sign__up__link">Sign Up</span>
       </small>

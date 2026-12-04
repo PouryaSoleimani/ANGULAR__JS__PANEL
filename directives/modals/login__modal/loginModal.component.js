@@ -1,7 +1,7 @@
 angular.module("app").component("loginModal", {
   templateUrl: "/directives/modals/login__modal/loginModal.html",
 
-  controller: function (ModalService, $scope) {
+  controller: function (ModalService, $scope, $timeout) {
     var $ctrl = this;
     $scope.vm = {
       showPassword: false,
@@ -26,7 +26,11 @@ angular.module("app").component("loginModal", {
           phoneNumber: "",
           password: "",
         };
-        LoginForm.$valid = true;
+        LoginForm.$setPristine();
+        LoginForm.$setUntouched();
+        $timeout(function () {
+          $ctrl.closeModal();
+        }, 500);
       }
     };
 

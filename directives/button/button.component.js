@@ -5,6 +5,6 @@ angular.module('app').component('btn', {
   bindings: {
     text: '@',
     variant: '@',
-    click:"@"
+    click: "@"
   }
-});
+});   

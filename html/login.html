@@ -5,9 +5,9 @@
   </div>
   <div class="login__box">
     <form
-      name="LoginForm"
-      ng-submit="$ctrl.submitHandler(LoginForm)"
-      ng-valid="(!LoginForm.phonenumber.$pristine  && LoginForm.phonenumber.$valid) && (!LoginForm.password.$pristine  && LoginForm.password.$valid) "
+      name="LoginFormPage"
+      ng-submit="submitHandler(LoginFormPage)"
+      ng-valid="(!LoginFormPage.phonenumber.$pristine  && LoginFormPage.phonenumber.$valid) && (!LoginFormPage.password.$pristine  && LoginFormPage.password.$valid) "
       class="login__form"
       novalidate
     >
@@ -20,22 +20,22 @@
             ng-model="formObject.username"
             name="username"
             type="text"
-            data-error="LoginForm.username.$error"
+            data-error="LoginFormPage.username.$error"
             placeholder=""
             ng-class="{
             'invalid': 
-              LoginForm.username.$invalid &&
-             (LoginForm.$submitted || LoginForm.username.$touched),
+              LoginFormPage.username.$invalid &&
+             (LoginFormPage.$submitted || LoginFormPage.username.$touched),
             'valid': 
-              LoginForm.username.$valid &&
-              (LoginForm.$submitted || LoginForm.username.$touched)
+              LoginFormPage.username.$valid &&
+              (LoginFormPage.$submitted || LoginFormPage.username.$touched)
           }"
           />
           <span
             class="error"
             ng-show="
-          LoginForm.username.$invalid &&
-          (LoginForm.$submitted || LoginForm.username.$touched)
+          LoginFormPage.username.$invalid &&
+          (LoginFormPage.$submitted || LoginFormPage.username.$touched)
         "
             >Username Invalid</span
           >
@@ -43,7 +43,7 @@
         <div class="form__group">
           <label for="password">Password</label>
           <input
-            id="password_input"
+            id="password_input__page"
             ng-required="true"
             ng-minlength="5"
             ng-model="formObject.password"
@@ -52,22 +52,22 @@
             placeholder=""
             ng-class="{
             'invalid': 
-              LoginForm.password.$invalid &&
-             (LoginForm.$submitted || LoginForm.password.$touched),
+              LoginFormPage.password.$invalid &&
+             (LoginFormPage.$submitted || LoginFormPage.password.$touched),
             'valid': 
-              LoginForm.password.$valid &&
-              (LoginForm.$submitted || LoginForm.password.$touched)
+              LoginFormPage.password.$valid &&
+              (LoginFormPage.$submitted || LoginFormPage.password.$touched)
           }"
           />
-          <span class="eye show" ng-click="$ctrl.passwordShowToggler()">
+          <span class="eye show" ng-click="passwordShowToggler()">
             <i ng-if="!vm.showPassword" class="ph ph-eye"></i>
             <i ng-if="vm.showPassword" class="ph ph-eye-slash"></i>
           </span>
           <span
             class="error"
             ng-show="
-          LoginForm.password.$invalid &&
-          (LoginForm.$submitted || LoginForm.password.$touched)
+          LoginFormPage.password.$invalid &&
+          (LoginFormPage.$submitted || LoginFormPage.password.$touched)
         "
             >Password Invalid</span
           >
@@ -76,7 +76,7 @@
       <button
         ng-disabled="loginForm.$invalid"
         class="btn blue__btn"
-        ng-class="{'disabled': LoginForm.$invalid}"
+        ng-class="{'disabled': LoginFormPage.$invalid}"
       >
         Login
       </button>

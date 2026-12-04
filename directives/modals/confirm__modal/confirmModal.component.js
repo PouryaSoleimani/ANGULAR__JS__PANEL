@@ -1,7 +1,7 @@
 angular.module("app").component("confirmModal", {
   templateUrl: "/directives/modals/confirm__modal/confirmModal.html",
 
-  controller: function (ModalService, userInfos) {
+  controller: function (ModalService, userInfos, $location) {
     var $ctrl = this;
     $ctrl.closeModal = function () {
       ModalService.close("confirm__modal");
@@ -10,6 +10,7 @@ angular.module("app").component("confirmModal", {
       userInfos.isUserLoggedIn = false;
       localStorage.removeItem("user_infos");
       $ctrl.closeModal();
+      $location.path("/login");
     };
   },
 });

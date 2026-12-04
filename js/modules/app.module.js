@@ -22,16 +22,19 @@
           templateUrl: "/html/home.html",
           controller: "HomeController",
           requireAuth: true,
+          guestOnly: false,
         })
         .when("/about", {
           templateUrl: "/html/about.html",
           controller: "AboutController",
           requireAuth: true,
+          guestOnly: false,
         })
         .when("/blogs", {
           templateUrl: "/html/blogs.html",
           controller: "BlogsController",
           requireAuth: true,
+          guestOnly: false,
         })
         .otherwise({
           redirectTo: "/login",
@@ -41,12 +44,25 @@
 
   app.run([
     "userInfos",
-    function (userInfos) {
+    "$rootScope",
+    "$location",
+    function (userInfos, $rootScope, $location) {
       var _userInfos = JSON.parse(localStorage.getItem("user_infos"));
-      if (!_userInfos) return;
-      console.log("APP.RUN", { userInfos });
-      userInfos.isUserLoggedIn = _userInfos.isUserLoggedIn;
-      userInfos.username = _userInfos.username;
+      if (_userInfos) {
+        console.log("APP.RUN", { userInfos });
+        userInfos.isUserLoggedIn = _userInfos.isUserLoggedIn;
+        userInfos.username = _userInfos.username;
+      }
+
+      $rootScope.$on("$routeChangeStart", function (event, next) {
+        if (next.requireAuth && !userInfos.isUserLoggedIn) {
+          $location.path("/login");
+        }
+
+        if (next.guestOnly && userInfos.isUserLoggedIn) {
+          $location.path("/home");
+        }
+      });
     },
   ]);
 })();

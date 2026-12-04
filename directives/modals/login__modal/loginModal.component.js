@@ -13,7 +13,6 @@ angular.module("app").component("loginModal", {
     };
 
     $ctrl.submitHandler = function (LoginForm) {
-      console.log({ form: $scope.formObject, LoginForm });
       const isUserExist =
         $scope.formObject.username.trim().toLowerCase().includes("pourya") &&
         $scope.formObject.password.trim().toLowerCase().includes("pourya");

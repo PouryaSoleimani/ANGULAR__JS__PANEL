@@ -1,3 +1,6 @@
+@import url("/css/modals.css");
+@import url("/css/buttons.css");
+
 :root {
   --stroke: #ececec;
   --danger: oklch(51.4% 0.222 16.935);
@@ -51,64 +54,6 @@ a {
   }
 }
 
-.btn {
-  padding: 8px 12px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  background-color: var(--bg);
-  transition: all 400ms ease;
-  font-weight: 500;
-  font-size: 14px;
-  font-family: "JetBrains Mono";
-  height: 44px;
-
-  &:hover {
-    background-color: color-mix(
-      in srgb,
-      var(--bg) 70%,
-      rgba(255, 255, 255, 0.516) 30%
-    );
-  }
-
-  &.full {
-    width: 100%;
-  }
-
-  &.disabled {
-    background-color: #ccc;
-    opacity: 0.5;
-    cursor: not-allowed;
-    pointer-events: none;
-  }
-
-  i {
-    font-size: 24px;
-    color: white;
-  }
-
-  &.danger__btn {
-    background-color: var(--danger);
-    display: grid;
-    place-items: center;
-    height: 44px;
-    outline: 5px solid #ffffff30;
-
-    &:hover {
-      background-color: var(--danger-hover);
-    }
-  }
-
-  &.blue__btn {
-    width: 100%;
-    background-color: oklch(54.6% 0.245 262.881);
-    color: white;
-    &:hover {
-      background-color: oklch(64.927% 0.18675 263.232);
-    }
-  }
-}
-
 .header {
   background-color: black;
   position: fixed;
@@ -154,59 +99,6 @@ aside {
   outline: 3px solid #00000010;
   display: grid;
   min-height: calc(100dvh - 100px);
-}
-
-.modal__wrapper {
-  position: absolute;
-  inset: 0;
-  background-color: #0000007f;
-  backdrop-filter: blur(3px);
-  max-height: 100vh;
-  overflow: hidden;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 200ms cubic-bezier(0.075, 0.82, 0.165, 1),
-    transform 400ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  display: grid;
-  align-items: center;
-  justify-content: center;
-  z-index: 10;
-  transform: translateY(40px);
-
-  &.modal__open {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-  }
-
-  .modal__content {
-    background: white;
-    width: 400px;
-    max-width: calc(100% - 32px);
-    border-radius: 12px;
-    outline: 6px solid #ffffff30;
-    z-index: 10;
-
-    .modal__header {
-      padding: 10px;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 2px solid var(--stroke);
-
-      button {
-        --bg: rgb(185, 53, 53);
-        color: white;
-        cursor: pointer;
-      }
-    }
-
-    .modal__body {
-      padding: 10px;
-    }
-  }
 }
 
 .form__group {

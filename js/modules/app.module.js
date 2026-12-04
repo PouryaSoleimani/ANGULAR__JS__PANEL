@@ -34,12 +34,11 @@
   app.run([
     "userInfos",
     function (userInfos) {
-      var userInfos = JSON.parse(localStorage.getItem("user_infos"));
+      var _userInfos = JSON.parse(localStorage.getItem("user_infos"));
       if (!userInfos) return;
-      var isUserLoggedIn = userInfos.isUserLoggedIn;
-      var username = userInfos.username;
-      userInfos.isUserLoggedIn = isUserLoggedIn;
-      userInfos.username = username;
+      console.log("APP.RUN", { userInfos });
+      userInfos.isUserLoggedIn = _userInfos.isUserLoggedIn;
+      userInfos.username = _userInfos.username;
     },
   ]);
 })();

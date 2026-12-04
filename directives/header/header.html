@@ -12,7 +12,7 @@
   </div>
   <!-- LOGIN AND REGISTER BUTTONS -->
   <div class="right" ng-if="!userInfos.isUserLoggedIn">
-    <btn text="Login" ng-click="$ctrl.showModal()" variant="darkgreen"></btn>
+    <btn text="Login" ng-click="$ctrl.showModal("login__modal")" variant="darkgreen"></btn>
     <btn text="Register" variant="#303030"></btn>
   </div>
   <!-- USER INFOS BOX -->
@@ -21,7 +21,10 @@
       <i class="ph-fill ph-user"></i>
       <small>{{userInfos.username.toUpperCase()}}</small>
     </div>
-    <button class="btn danger__btn">
+    <button
+      ng-click="$ctrl.showModal('confirm__modal')"
+      class="btn danger__btn"
+    >
       <i class="ph ph-sign-out"></i>
     </button>
   </div>

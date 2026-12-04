@@ -51,7 +51,7 @@ button {
   font-size: 13px;
   font-family: "JetBrains Mono";
   &:hover {
-    background-color: color-mix(in srgb, var(--bg) 80%, white 20%);
+    background-color: color-mix(in srgb, var(--bg) 70%, rgba(255, 255, 255, 0.516) 30%);
   }
 }
 
@@ -107,19 +107,23 @@ aside {
   inset: 0;
   background-color: #00000030;
   backdrop-filter: blur(3px);
-  pointer-events: none;
   max-height: 100vh;
   overflow: hidden;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 400ms ease;
+  transition:
+    opacity 200ms cubic-bezier(0.075, 0.82, 0.165, 1),
+    transform 400ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
   display: grid;
   align-items: center;
   justify-content: center;
+  z-index: 10;
+  transform: translateY(40px);
 
   &.modal__open {
     opacity: 1;
     visibility: visible;
+    transform: translateY(0);
   }
 
   .modal__content {
@@ -127,7 +131,26 @@ aside {
     width: 400px;
     max-width: calc(100% - 32px);
     border-radius: 12px;
-    padding: 20px;
     outline: 6px solid #ffffff30;
+    z-index: 10;
+
+    .modal__header {
+      padding: 10px;
+      display: grid;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid lightgray;
+
+      button {
+        --bg: rgb(185, 53, 53);
+        color: white;
+        cursor: pointer;
+      }
+    }
+
+    .modal__body {
+      padding: 10px;
+      min-height: 300px;
+    }
   }
 }

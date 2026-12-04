@@ -13,6 +13,12 @@
     <btn text="Register" variant="#303030"></btn>
   </div>
   <div ng-if="isUserLoggedIn" class="right user__box">
-    <i class="ph-fill ph-user"></i>
+    <div class="user__infos__box">
+      <i class="ph-fill ph-user"></i>
+      <small>{{userInfos}}</small>
+    </div>
+    <button class="btn danger__btn">
+      <i class="ph ph-sign-out"></i>
+    </button>
   </div>
 </div>

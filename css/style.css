@@ -1,6 +1,7 @@
 :root {
   --stroke: #ececec;
   --danger: oklch(51.4% 0.222 16.935);
+  --danger-hover: oklch(60.229% 0.22885 14.9);
   --danger-light: oklch(96.9% 0.015 12.422);
   --success: oklch(59.6% 0.145 163.225);
   --success-light: oklch(97.9% 0.021 166.113);
@@ -50,7 +51,7 @@ a {
   }
 }
 
-button {
+.btn {
   padding: 8px 12px;
   border: none;
   border-radius: 6px;
@@ -58,8 +59,10 @@ button {
   background-color: var(--bg);
   transition: all 400ms ease;
   font-weight: 500;
-  font-size: 13px;
+  font-size: 14px;
   font-family: "JetBrains Mono";
+  height: 44px;
+
   &:hover {
     background-color: color-mix(
       in srgb,
@@ -77,6 +80,32 @@ button {
     opacity: 0.5;
     cursor: not-allowed;
     pointer-events: none;
+  }
+
+  i {
+    font-size: 24px;
+    color: white;
+  }
+
+  &.danger__btn {
+    background-color: var(--danger);
+    display: grid;
+    place-items: center;
+    height: 44px;
+    outline: 5px solid #ffffff30;
+
+    &:hover {
+      background-color: var(--danger-hover);
+    }
+  }
+
+  &.blue__btn {
+    width: 100%;
+    background-color: oklch(54.6% 0.245 262.881);
+    color: white;
+    &:hover {
+      background-color: oklch(64.927% 0.18675 263.232);
+    }
   }
 }
 
@@ -238,15 +267,6 @@ input {
   gap: 12px;
 }
 
-.login__btn {
-  width: 100%;
-  background-color: oklch(54.6% 0.245 262.881);
-  color: white;
-  &:hover {
-    background-color: oklch(64.927% 0.18675 263.232);
-  }
-}
-
 .input__groups {
   padding-bottom: 24px;
   border-bottom: 3px solid var(--stroke);
@@ -285,12 +305,18 @@ input {
 }
 
 .user__box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user__infos__box {
   border: 1px solid var(--stroke);
   padding: 4px;
   border-radius: 10px;
   display: grid;
   grid-template-columns: auto 1fr;
-  
+  gap: 8px;
   i {
     background-color: var(--stroke);
     font-size: 24px;

@@ -31,6 +31,10 @@
   width: 400px;
   box-shadow: 0 0 0 4px #b4b0b010;
   align-self: start;
+
+  .input__groups {
+    border-bottom: none;
+  }
 }
 
 .login__bottom {

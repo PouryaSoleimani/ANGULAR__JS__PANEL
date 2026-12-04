@@ -1,0 +1,32 @@
+.login__page {
+  position: absolute;
+  inset: 0;
+  z-index: 999;
+  background-color: rgb(220, 216, 216);
+  display: grid;
+  place-items: center;
+  grid-template-rows: 1fr 2fr;
+  grid-column: 1 / 3;
+  gap: 12px;
+}
+
+.login__titles {
+  display: grid;
+  justify-content: center;
+  justify-items: center;
+  gap: 40px;
+
+  h2 {
+    font-size: 32px;
+  }
+}
+
+.login__box {
+  background-color: white;
+  padding: 32px;
+  border-radius: 16px;
+  width: 400px;
+  box-shadow: 0 0 0 4px #00000010;
+  align-self: start;
+  height: 320px;
+}

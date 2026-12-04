@@ -13,20 +13,28 @@
     function ($routeProvider, $locationProvider) {
       $locationProvider.hashPrefix("");
       $routeProvider
+        .when("/login", {
+          templateUrl: "/html/login.html",
+          controller: "LoginController",
+          guestOnly: true,
+        })
         .when("/home", {
           templateUrl: "/html/home.html",
           controller: "HomeController",
+          requireAuth: true,
         })
         .when("/about", {
           templateUrl: "/html/about.html",
           controller: "AboutController",
+          requireAuth: true,
         })
         .when("/blogs", {
           templateUrl: "/html/blogs.html",
           controller: "BlogsController",
+          requireAuth: true,
         })
         .otherwise({
-          redirectTo: "/home",
+          redirectTo: "/login",
         });
     },
   ]);

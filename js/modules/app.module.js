@@ -5,7 +5,6 @@
   app.constant("userInfos", {
     isUserLoggedIn: false,
     username: "",
-    userPhoneNumber: "",
   });
 
   app.config([
@@ -31,5 +30,16 @@
         });
     },
   ]);
-  console.log("HOME");
+
+  app.run([
+    "userInfos",
+    function (userInfos) {
+      var userInfos = JSON.parse(localStorage.getItem("user_infos"));
+      if (!userInfos) return;
+      var isUserLoggedIn = userInfos.isUserLoggedIn;
+      var username = userInfos.username;
+      userInfos.isUserLoggedIn = isUserLoggedIn;
+      userInfos.username = username;
+    },
+  ]);
 })();

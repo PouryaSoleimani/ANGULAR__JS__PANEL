@@ -1,21 +1,25 @@
 <!-- HEADER -->
 <div class="header">
+  <!-- LOGO -->
   <div class="left">
     <img width="40" src="/assets/images/angular-logo.png" alt="" />
   </div>
+  <!-- LINKS -->
   <div class="center flex gap-5">
     <a href="#/home">HOME</a>
     <a href="#/about">ABOUT</a>
     <a href="#/blogs">BLOGS</a>
   </div>
-  <div class="right" ng-if="!isUserLoggedIn">
+  <!-- LOGIN AND REGISTER BUTTONS -->
+  <div class="right" ng-if="!userInfos.isUserLoggedIn">
     <btn text="Login" ng-click="$ctrl.showModal()" variant="darkgreen"></btn>
     <btn text="Register" variant="#303030"></btn>
   </div>
-  <div ng-if="isUserLoggedIn" class="right user__box">
+  <!-- USER INFOS BOX -->
+  <div ng-if="userInfos.isUserLoggedIn" class="right user__box">
     <div class="user__infos__box">
       <i class="ph-fill ph-user"></i>
-      <small>{{userInfos}}</small>
+      <small>{{userInfos.username.toUpperCase()}}</small>
     </div>
     <button class="btn danger__btn">
       <i class="ph ph-sign-out"></i>

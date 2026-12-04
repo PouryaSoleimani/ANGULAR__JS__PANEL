@@ -1,8 +1,11 @@
 <section class="login__page">
+  <!-- LOGIN__PAGE TITLES -->
   <div class="login__titles">
     <img width="120" src="/assets/images/angular-logo.png" alt="" />
     <h2>ANGULAR.JS PANEL</h2>
+    <p>Please Login To Continue</p>
   </div>
+  <!-- LOGIN__PAGE BOX -->
   <div class="login__box">
     <form
       name="LoginFormPage"
@@ -52,6 +55,7 @@
             placeholder=""
             ng-class="{
             'invalid': 
+            LoginFormPage.
               LoginFormPage.password.$invalid &&
              (LoginFormPage.$submitted || LoginFormPage.password.$touched),
             'valid': 
@@ -75,7 +79,7 @@
       </div>
       <button
         ng-disabled="loginForm.$invalid"
-        class="btn blue__btn"
+        class="btn blue__btn logout__btn"
         ng-class="{'disabled': LoginFormPage.$invalid}"
       >
         Login
@@ -87,5 +91,12 @@
     <small class="bottom__hint">
       No Account? <span class="sign__up__link">Sign Up</span>
     </small>
+  </div>
+  <div class="login__bottom">
+    Made By
+    <a href="https://github.com/PouryaSoleimani">
+      <i class="ph-fill ph-github-logo"></i>
+      <p>Pourya Soleimani</p>
+    </a>
   </div>
 </section>

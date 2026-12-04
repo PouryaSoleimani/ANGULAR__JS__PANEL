@@ -14,10 +14,13 @@
   display: grid;
   justify-content: center;
   justify-items: center;
-  gap: 40px;
 
   h2 {
     font-size: 32px;
+  }
+
+  p {
+    color: var(--secondary);
   }
 }
 
@@ -26,7 +29,39 @@
   padding: 32px;
   border-radius: 16px;
   width: 400px;
-  box-shadow: 0 0 0 4px #00000010;
+  box-shadow: 0 0 0 4px #b4b0b010;
   align-self: start;
-  height: 320px;
+}
+
+.login__bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--slate);
+  padding-block: 8px;
+  color: white;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background-color: white;
+    padding: 2px 8px 2px 4px;
+    border-radius: 4px;
+    color: var(--slate);
+    &:hover {
+      text-decoration: none;
+      background-color: var(--stroke);
+    }
+
+    i {
+      font-size: 24px;
+    }
+  }
 }

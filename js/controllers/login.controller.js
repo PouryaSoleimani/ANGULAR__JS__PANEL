@@ -45,9 +45,9 @@
       $scope.passwordShowToggler = function () {
         $scope.vm.showPassword = !$scope.vm.showPassword;
         if ($scope.vm.showPassword) {
-          document.getElementById("password_input").type = "text";
+          document.getElementById("password_input__page").type = "text";
         } else {
-          document.getElementById("password_input").type = "password";
+          document.getElementById("password_input__page").type = "password";
         }
       };
 

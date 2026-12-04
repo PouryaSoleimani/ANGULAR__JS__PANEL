@@ -5,12 +5,14 @@
 
 :root {
   --stroke: #ececec;
-  --danger: oklch(51.4% 0.222 16.935);
-  --danger-hover: oklch(60.229% 0.22885 14.9);
+  --danger: oklch(50.5% 0.213 27.518);
+  --danger-hover: oklch(57.7% 0.245 27.325);
   --danger-light: oklch(96.9% 0.015 12.422);
   --success: oklch(59.6% 0.145 163.225);
   --success-light: oklch(97.9% 0.021 166.113);
-  --foreground: #333;
+  --foreground: #111;
+  --secondary: #777;
+  --slate: oklch(12.9% 0.042 264.695);
 }
 
 // ------------------------------------------------------------------
@@ -32,6 +34,7 @@ body {
   font-weight: 600;
   background-color: #eee;
   overflow-y: hidden;
+  color: var(--foreground);
 
   button {
     font-family: inherit;
@@ -90,10 +93,24 @@ aside {
     display: grid;
     background-color: var(--danger);
     color: white;
-    font-size: 11px;
+    font-size: 10px;
     padding: 4px 6px;
-    border-radius: 6px;
-    font-family: "Fira Code";
+    border-radius: 5px;
+    font-family: "Recursive Mono Casual";
+    transform: translateY(-4px);
+
+    &::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      position: absolute;
+      background-color: var(--danger);
+      bottom: -4px;
+      rotate: -45deg;
+      border-radius: 2.5px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
   }
 
   .eye {
@@ -113,6 +130,7 @@ input {
   border: 2px solid var(--stroke);
   padding: 4px 8px;
   border-radius: 6px;
+  height: 38px;
 
   &:active,
   &:focus-visible {
@@ -144,7 +162,8 @@ input {
 }
 
 .bottom__hint {
-  margin-block: 16px 8px;
+  padding-block: 16px 0;
+  border-top: 1px solid var(--stroke);
   text-align: center;
   width: 100%;
   display: block;
@@ -172,5 +191,3 @@ input {
   font-size: 12px;
   border-radius: 0 4px 4px 0;
 }
-
-

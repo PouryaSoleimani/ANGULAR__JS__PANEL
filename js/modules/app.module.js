@@ -24,6 +24,12 @@
           requireAuth: true,
           guestOnly: false,
         })
+        .when("/users", {
+          templateUrl: "/html/users.html",
+          controller: "UsersController",
+          requireAuth: true,
+          guestOnly: false,
+        })
         .when("/about", {
           templateUrl: "/html/about.html",
           controller: "AboutController",

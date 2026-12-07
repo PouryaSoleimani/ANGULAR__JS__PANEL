@@ -8,6 +8,11 @@ angular.module("app").component("loginModal", {
       isShowFormError: false,
     };
 
+    $scope.vm.formObject = {
+      username: "",
+      password: "",
+    };
+
     $ctrl.closeModal = function () {
       ModalService.close("login__modal");
     };

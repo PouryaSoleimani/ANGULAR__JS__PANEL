@@ -54,7 +54,7 @@
         userInfos.username = _userInfos.username;
       }
 
-      $rootScope.$on("$routeChangeStart", function (event, next) {
+      $rootScope.$on("$routeChangeStart", function (next) {
         if (next.requireAuth && !userInfos.isUserLoggedIn) {
           $location.path("/login");
         }

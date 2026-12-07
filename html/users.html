@@ -1,1 +1,9 @@
-<section class="content">USERS PAGE</section>
+<section class="content">
+  <div
+    ng-if="!vm.users.length"
+    class="flex flex-col gap-4 justify-center items-center"
+  >
+    <i class="ph-fill ph-users text-6xl text-zinc-300"></i>
+    <h4 class="text-4xl text-zinc-300">NO USERS</h4>
+  </div>
+</section>

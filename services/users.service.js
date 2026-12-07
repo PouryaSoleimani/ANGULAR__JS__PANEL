@@ -2,7 +2,6 @@ angular.module("app").service("UsersService", function (supabaseClient) {
   this.getAllUsers = async function () {
     try {
       const { data, error } = await supabaseClient.from("Users").select("*");
-
       if (error) {
         console.error("⛔ SUPABASE ERROR | GET ALL USERS:", error);
         return;

@@ -4,12 +4,14 @@
     "$scope",
     "UsersService",
     "supabaseClient",
-    function ($scope, UsersService, supabaseClient) {
+    "ModalService",
+    function ($scope, UsersService, supabaseClient, ModalService) {
       console.log(supabaseClient);
       console.log("USERS CONTROLLER");
 
       $scope.vm = {
         users: [],
+        text: "TSTS",
       };
 
       $scope.getUsers = async function () {
@@ -22,6 +24,11 @@
       };
 
       $scope.init();
+
+      $scope.vm.showModal = function (modalID) {
+        console.log("OPEN MODAL", modalID);
+        ModalService.open(modalID);
+      };
     },
   ]);
 })();

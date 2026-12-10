@@ -55,6 +55,17 @@
     }
   }
 
+  .modal__title {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    line-height: 1;
+
+    i {
+      transform: translateY(-1px);
+    }
+  }
+
   .modal__body {
     padding: 10px;
   }

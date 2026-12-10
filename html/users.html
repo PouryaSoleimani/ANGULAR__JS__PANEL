@@ -2,6 +2,7 @@
   <!-- NO USERS -->
   <div class="no_users_header" ng-if="!vm.users.length">
     <btn
+      ng-click="vm.showModal('add__user__modal')"
       text="Add New User"
       variant="oklch(62.7% 0.194 149.214)"
       color="white"

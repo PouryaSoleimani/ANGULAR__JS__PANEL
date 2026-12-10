@@ -13,6 +13,7 @@
   align-items: center;
   gap: 4px;
   line-height: 1;
+  text-align: center;
 
   &:hover {
     background-color: color-mix(
@@ -36,6 +37,15 @@
   i {
     font-size: 16px;
     color: white;
+  }
+
+  &.success__btn {
+    background-color: oklch(52.7% 0.154 150.069);
+    color: white;
+
+    &:hover {
+      background-color: oklch(62.7% 0.194 149.214);
+    }
   }
 
   &.danger__btn {

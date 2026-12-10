@@ -10,8 +10,40 @@
       </button>
     </div>
     <div class="modal__body">
-      <form ng-submit="$ctrl.addUserSubmit()" name="addUserForm">
-        input
+      <form
+        novalidate
+        ng-submit="$ctrl.addUserSubmit()"
+        name="addUserForm"
+      >
+        <div class="form__group">
+          <label for="username">Username</label>
+          <input
+            ng-required="true"
+            ng-minlength="5"
+            ng-model="formObject.username"
+            name="username"
+            type="text"
+            data-error="addUserForm.username.$error"
+            placeholder=""
+            class="input"
+            ng-class="{
+            'invalid': 
+              addUserForm.username.$invalid &&
+             (addUserForm.$submitted || addUserForm.username.$touched),
+            'valid': 
+              addUserForm.username.$valid &&
+              (addUserForm.$submitted || addUserForm.username.$touched)
+          }"
+          />
+          <span
+            class="error"
+            ng-show=" addUserForm.username.$invalid && (addUserForm.$submitted || addUserForm.username.$touched) "
+            >Username Invalid</span
+          >
+        </div>
+        <button class="btn full success__btn justify-center">
+          SUBMIT
+        </button>
       </form>
     </div>
   </div>

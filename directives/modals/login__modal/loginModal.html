@@ -62,7 +62,10 @@
                   (LoginForm.$submitted || LoginForm.password.$touched)
               }"
             />
-            <span class="eye show" ng-click="$ctrl.passwordShowToggler()">
+            <span
+              class="eye show"
+              ng-click="$ctrl.passwordShowToggler()"
+            >
               <i ng-if="!vm.showPassword" class="ph ph-eye"></i>
               <i ng-if="vm.showPassword" class="ph ph-eye-slash"></i>
             </span>

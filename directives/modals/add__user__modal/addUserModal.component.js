@@ -16,7 +16,7 @@ angular.module("app").component("addUserModal", {
     };
 
     $ctrl.addUserSubmit = function () {
-      console.log("ADD USER SUBMIT");
+      console.log("ADD USER SUBMIT", $ctrl.formObject);
     };
   },
 });

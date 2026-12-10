@@ -5,16 +5,10 @@
         <i class="ph-fill ph-user-plus text-xl"></i>
         Add New User
       </h4>
-      <button class="btn danger__btn" ng-click="$ctrl.closeModal()">
-        CLOSE
-      </button>
+      <button class="btn danger__btn" ng-click="$ctrl.closeModal()">CLOSE</button>
     </div>
     <div class="modal__body">
-      <form
-        novalidate
-        ng-submit="$ctrl.addUserSubmit()"
-        name="addUserForm"
-      >
+      <form novalidate ng-submit="$ctrl.addUserSubmit()" name="addUserForm">
         <div class="form__group">
           <label for="username">Username</label>
           <input
@@ -35,15 +29,35 @@
               (addUserForm.$submitted || addUserForm.username.$touched)
           }"
           />
-          <span
-            class="error"
-            ng-show=" addUserForm.username.$invalid && (addUserForm.$submitted || addUserForm.username.$touched) "
-            >Username Invalid</span
-          >
+          <span class="error" ng-show=" addUserForm.username.$invalid && (addUserForm.$submitted || addUserForm.username.$touched) ">Username Invalid</span>
         </div>
-        <button class="btn full success__btn justify-center">
-          SUBMIT
-        </button>
+        <div class="form__group">
+          <label for="password">Password</label>
+          <input
+            id="password_input__add"
+            ng-required="true"
+            ng-minlength="5"
+            ng-model="formObject.password"
+            name="password"
+            type="password"
+            placeholder=""
+            class="inpu"
+            ng-class="{
+              'invalid': 
+                addUserForm.password.$invalid &&
+               (addUserForm.$submitted || addUserForm.password.$touched),
+              'valid': 
+                addUserForm.password.$valid &&
+                (addUserForm.$submitted || addUserForm.password.$touched)
+            }"
+          />
+          <span class="eye show" ng-click="$ctrl.passwordShowToggler()">
+            <i ng-if="!vm.showPassword" class="ph ph-eye"></i>
+            <i ng-if="vm.showPassword" class="ph ph-eye-slash"></i>
+          </span>
+          <span class="error" ng-show="addUserForm.password.$invalid && (addUserForm.$submitted || addUserForm.password.$touched) "> Password Invalid </span>
+        </div>
+        <button class="btn full success__btn justify-center mt-6">SUBMIT</button>
       </form>
     </div>
   </div>

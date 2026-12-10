@@ -62,10 +62,7 @@
                   (LoginForm.$submitted || LoginForm.password.$touched)
               }"
             />
-            <span
-              class="eye show"
-              ng-click="$ctrl.passwordShowToggler()"
-            >
+            <span class="eye show" ng-click="$ctrl.passwordShowToggler()">
               <i ng-if="!vm.showPassword" class="ph ph-eye"></i>
               <i ng-if="vm.showPassword" class="ph ph-eye-slash"></i>
             </span>
@@ -87,12 +84,8 @@
           Login
         </button>
       </form>
-      <span class="bottom__error" ng-if="vm.isShowFormError"
-        >User Didn't Found</span
-      >
-      <small class="bottom__hint">
-        No Account? <span class="sign__up__link">Sign Up</span>
-      </small>
+      <span class="bottom__error" ng-if="vm.isShowFormError">User Didn't Found</span>
+      <small class="bottom__hint"> No Account? <span class="sign__up__link">Sign Up</span> </small>
     </div>
   </div>
 </div>

@@ -135,7 +135,7 @@ input {
   &.input:-internal-autofill-selected {
     appearance: menulist-button;
     background-image: none !important;
-    background-color:white !important;
+    background-color: white !important;
     color: fieldtext !important;
   }
 
@@ -155,8 +155,6 @@ input {
     background-color: var(--success-light) !important;
   }
 }
-
-
 
 .login__form {
   display: grid;

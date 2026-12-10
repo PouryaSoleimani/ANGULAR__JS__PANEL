@@ -39,7 +39,7 @@
     background-color: var(--danger);
     display: grid;
     place-items: center;
-    outline: 5px solid #ffffff30;
+    outline: 3px solid #ffffff50;
     color: white;
 
     &:hover {

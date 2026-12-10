@@ -33,7 +33,7 @@
 }
 
 .user__infos__box {
-  outline: 4px solid #cfcdcd77;
+  outline: 2px solid #cfcdcd77;
   padding: 2px 12px 2px 2px;
   border-radius: 6px;
   display: grid;

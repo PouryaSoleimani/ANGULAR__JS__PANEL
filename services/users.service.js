@@ -12,4 +12,21 @@ angular.module("app").service("UsersService", function (supabaseClient) {
       console.error("⛔ SUPABASE CATCH ERROR | GET ALL USERS:", error);
     }
   };
+
+  this.insertUser = async function (userObject) {
+    try {
+      const { data, error } = await supabaseClient
+        .from("Users")
+        .insert([{ username: userObject.username, password: userObject.password }])
+        .select();
+      if (error) {
+        console.error("insert user error:", error);
+        return;
+      }
+      console.log("✅ Inserted User:", data);
+      return data;
+    } catch (error) {
+      console.warn("ERROR IN CATCH:", error);
+    }
+  };
 });

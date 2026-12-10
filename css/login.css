@@ -61,7 +61,7 @@
     color: var(--slate);
     &:hover {
       text-decoration: none;
-      background-color: var(--stroke);
+      background-color: var(--border);
     }
 
     i {

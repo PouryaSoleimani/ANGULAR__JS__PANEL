@@ -1,17 +1,20 @@
 <section class="content flex flex-col">
+  <div ng-show="vm.loading">LOADING</div>
   <!-- NO USERS -->
-  <div class="no_users_header" ng-if="!vm.users.length">
-    <btn
-      ng-click="vm.showModal('add__user__modal')"
-      text="Add New User"
-      variant="oklch(52.7% 0.154 150.069)"
-      color="white"
-      icon="ph-bold ph-plus"
-    >
-    </btn>
-  </div>
-  <div ng-if="!vm.users.length" class="flex flex-col gap-4 justify-center items-center">
-    <i class="ph-fill ph-users text-6xl text-zinc-300"></i>
-    <h4 class="text-4xl text-zinc-300">NO USERS</h4>
+  <div class="main__content" ng-show="!vm.loading">
+    <div class="no_users_header">
+      <btn ng-click="vm.showModal('add__user__modal')" text="Add New User" variant="oklch(52.7% 0.154 150.069)" color="white" icon="ph-bold ph-plus"> </btn>
+    </div>
+    <div ng-if="!vm.users.length" class="flex flex-col gap-4 justify-center items-center">
+      <i class="ph-fill ph-users text-6xl text-zinc-300"></i>
+      <h4 class="text-4xl text-zinc-300">NO USERS</h4>
+    </div>
+
+    <div ng-if="vm.users.length" class="user__boxes__wrapper">
+      <div class="user__card" ng-repeat="user in vm.users">
+        <div class="user__card__avatar"><i class="ph-fill ph-user"></i></div>
+        <p class="user__card__name">{{user.username}}</p>
+      </div>
+    </div>
   </div>
 </section>

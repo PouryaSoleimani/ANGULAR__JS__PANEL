@@ -5,7 +5,7 @@
 @import url("/css/users.css");
 
 :root {
-  --stroke: #ececec;
+  --border: #ececec;
   --danger: oklch(50.5% 0.213 27.518);
   --danger-hover: oklch(57.7% 0.245 27.325);
   --danger-light: oklch(96.9% 0.015 12.422);
@@ -52,7 +52,7 @@ body {
   outline: 1px solid #00000010;
   display: grid;
   min-height: calc(100dvh - 100px);
-  align-items: start;
+  align-content: start;
 }
 
 a {
@@ -130,7 +130,7 @@ aside {
 }
 
 input {
-  border: 2px solid var(--stroke);
+  border: 2px solid var(--border);
   padding: 4px 8px;
   border-radius: 6px;
   height: 38px;
@@ -144,7 +144,7 @@ input {
 
   &:active,
   &:focus-visible {
-    border-color: var(--stroke);
+    border-color: var(--border);
     outline: none;
   }
 
@@ -166,14 +166,14 @@ input {
 
 .input__groups {
   padding-bottom: 24px;
-  border-bottom: 3px solid var(--stroke);
+  border-bottom: 3px solid var(--border);
   display: grid;
   gap: 12px;
 }
 
 .bottom__hint {
   padding-block: 16px 0;
-  border-top: 1px solid var(--stroke);
+  border-top: 1px solid var(--border);
   text-align: center;
   width: 100%;
   display: block;

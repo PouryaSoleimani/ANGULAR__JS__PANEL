@@ -5,22 +5,34 @@
     "UsersService",
     "supabaseClient",
     "ModalService",
-    function ($scope, UsersService, supabaseClient, ModalService) {
+    "UsersGlobal",
+    "$timeout",
+    function ($scope, UsersService, supabaseClient, ModalService, UsersGlobal, $timeout) {
       console.log(supabaseClient);
-      console.log("USERS CONTROLLER");
 
       $scope.vm = {
-        users: [],
-        text: "TSTS",
+        loading: true,
+        users: UsersGlobal.getUsers(),
       };
 
       $scope.getUsers = async function () {
-        $scope.vm.users = await UsersService.getAllUsers();
-        console.log("users =>", $scope.vm.users);
+        try {
+          const users = await UsersService.getAllUsers();
+          $scope.$applyAsync(() => {
+            $scope.vm.users = users;
+          });
+        } catch (error) {
+          console.error(error);
+        }
+
+        console.log("UsersGlobal =>", $scope.vm.users);
       };
 
       $scope.init = function () {
         $scope.getUsers();
+        $timeout(() => {
+          $scope.vm.loading = false;
+        }, 1000);
       };
 
       $scope.init();

@@ -7,6 +7,18 @@
     username: "",
   });
 
+  angular.module("app").service("UsersGlobal", function () {
+    this.users = [];
+
+    this.setUsers = function (users) {
+      this.users = users;
+    };
+
+    this.getUsers = function () {
+      return this.users;
+    };
+  });
+
   app.config([
     "$routeProvider",
     "$locationProvider",

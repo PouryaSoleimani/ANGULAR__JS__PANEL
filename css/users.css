@@ -1,6 +1,44 @@
-.no_users_header  {
+.no_users_header {
   display: flex;
   align-items: center;
   justify-content: end;
   width: 100%;
+}
+
+.user__boxes__wrapper {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.user__card {
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 0 2px #00000030;
+  transition: all 250ms ease;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  &:hover {
+    background-color: #cecece15;
+    border-color: rgb(56, 56, 56);
+  }
+
+  .user__card__avatar {
+    background-color: #f6f6f6;
+    width: 44px;
+    height: 44px;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    i {
+      font-size: 24px;
+      color: #333;
+    }
+  }
 }

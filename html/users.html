@@ -1,4 +1,13 @@
-<section class="content">
+<section class="content flex flex-col">
+  <!-- NO USERS -->
+  <div class="no_users_header" ng-if="!vm.users.length">
+    <btn
+      text="Add New User"
+      variant="oklch(62.7% 0.194 149.214)"
+      color="white"
+      icon="ph-bold ph-plus"
+    ></btn>
+  </div>
   <div
     ng-if="!vm.users.length"
     class="flex flex-col gap-4 justify-center items-center"

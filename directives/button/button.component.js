@@ -3,11 +3,16 @@ angular.module("app").component("btn", {
     <button
      style="--bg: {{$ctrl.variant}} ; color:{{$ctrl.color}}"
      class="btn"
-     ng-class="{'full' : $ctrl.size == 'full'}">{{$ctrl.text}}</button>
+     ng-class="{'full' : $ctrl.size == 'full'}"
+     >
+     <i ng-if="$ctrl.icon" class="{{$ctrl.icon}}"></i>
+     {{$ctrl.text}}
+     </button>
   `,
   bindings: {
     text: "@",
     variant: "@",
+    icon: "@",
     click: "&",
     size: "@",
     color: "@",

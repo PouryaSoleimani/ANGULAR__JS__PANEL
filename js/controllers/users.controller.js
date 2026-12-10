@@ -12,7 +12,7 @@
         users: [],
       };
 
-      $scope.getUsers = async function getUsers() {
+      $scope.getUsers = async function () {
         $scope.vm.users = await UsersService.getAllUsers();
         console.log("users =>", $scope.vm.users);
       };

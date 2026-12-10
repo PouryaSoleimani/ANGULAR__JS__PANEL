@@ -1,0 +1,6 @@
+.no_users_header  {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  width: 100%;
+}

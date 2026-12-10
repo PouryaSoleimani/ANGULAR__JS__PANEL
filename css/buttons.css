@@ -9,6 +9,9 @@
   font-size: 14px;
   font-family: "JetBrains Mono";
   height: 35px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
   line-height: 1;
 
   &:hover {
@@ -31,7 +34,7 @@
   }
 
   i {
-    font-size: 24px;
+    font-size: 16px;
     color: white;
   }
 
@@ -68,6 +71,10 @@
   &.logout__btn,
   &.login__btn {
     height: 44px;
+
+    i {
+      font-size: 24px;
+    }
   }
 
   &.close__btn {
@@ -79,5 +86,10 @@
       font-size: 16px;
       font-weight: 800;
     }
+  }
+
+  &.has__icon {
+    display: flex;
+    align-items: center;
   }
 }

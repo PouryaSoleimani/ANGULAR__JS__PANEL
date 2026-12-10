@@ -3,7 +3,7 @@ angular.module("app").component("btn", {
     <button
      style="--bg: {{$ctrl.variant}} ; color:{{$ctrl.color}}"
      class="btn"
-     ng-class="{'full' : $ctrl.size == 'full'}"
+     ng-class="{'full' : $ctrl.size == 'full' , 'rounded-full!' : $ctrl.rounded}"
      >
      <i ng-if="$ctrl.icon" class="{{$ctrl.icon}}"></i>
      {{$ctrl.text}}
@@ -15,6 +15,7 @@ angular.module("app").component("btn", {
     icon: "@",
     click: "&",
     size: "@",
+    rounded: "@",
     color: "@",
   },
   controller: function () {

@@ -12,7 +12,7 @@
     password: ''
   })
 
-  angular.module("app").service("UsersGlobal", [
+  app.service("UsersGlobal", [
     "$rootScope",
     function ($rootScope) {
       this.users = [];

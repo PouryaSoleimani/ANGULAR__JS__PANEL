@@ -1,75 +1,59 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0"
-    />
-    <title>ANGULAR__JS__PANEL</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="shortcut icon" href="favicon.png" type="image/png" />
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css"
-    />
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css"
-    />
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css"
-    />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="./css/style.css" />
-    <!--! ANGULAR JS-->
-    <script src="./SCRIPTS/angular.js"></script>
-    <script src="./SCRIPTS/angular-route.js"></script>
-    <!--* SUPABASE SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <!--^ SCRIPTS -->
-    <script src="./js/modules/app.module.js"></script>
-    <script src="./js/supabase/supabase.js"></script>
-    <!-- SERIVCES -->
-    <script src="./services/users.service.js"></script>
 
-    <!-- CONTROLLERS -->
-    <script src="./js/controllers/home.controller.js"></script>
-    <script src="./js/controllers/about.controller.js"></script>
-    <script src="./js/controllers/blogs.controller.js"></script>
-    <script src="./js/controllers/login.controller.js"></script>
-    <script src="./js/controllers/users.controller.js"></script>
-    <!-- COMPONENTS -->
-    <script src="./directives/header/header.component.js"></script>
-    <script src="./directives/button/button.component.js"></script>
-    <script src="./directives/sidebar/sidebar.component.js"></script>
-    <script src="./directives/modals/login__modal/loginModal.component.js"></script>
-    <script src="./directives/modals/confirm__modal/confirmModal.component.js"></script>
-    <script src="./directives/modals/add__user__modal/addUserModal.component.js"></script>
-    <script src="./directives/modals/edit__user__modal/editUserModal.component.js"></script>
-    <script src="./directives/ui/separator.component.js"></script>
-    <script src="./services/modal.service.js"></script>
-  </head>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANGULAR__JS__PANEL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+  <link rel="shortcut icon" href="favicon.png" type="image/png" />
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="./css/style.css" />
+  <!--! ANGULAR JS-->
+  <script src="./SCRIPTS/angular.js"></script>
+  <script src="./SCRIPTS/angular-route.js"></script>
+  <!--* SUPABASE SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!--^ SCRIPTS -->
+  <script src="./js/modules/app.module.js"></script>
+  <script src="./js/supabase/supabase.js"></script>
+  <!-- SERIVCES -->
+  <script src="./services/users.service.js"></script>
 
-  <body ng-app="app">
-    <header-component></header-component>
-    <div class="full__container">
-      <sidebar-component></sidebar-component>
-      <main ng-view></main>
-    </div>
+  <!-- CONTROLLERS -->
+  <script src="./js/controllers/home.controller.js"></script>
+  <script src="./js/controllers/about.controller.js"></script>
+  <script src="./js/controllers/blogs.controller.js"></script>
+  <script src="./js/controllers/login.controller.js"></script>
+  <script src="./js/controllers/users.controller.js"></script>
+  <!-- COMPONENTS -->
+  <script src="./directives/header/header.component.js"></script>
+  <script src="./directives/button/button.component.js"></script>
+  <script src="./directives/sidebar/sidebar.component.js"></script>
+  <script src="./directives/modals/login__modal/loginModal.component.js"></script>
+  <script src="./directives/modals/confirm__modal/confirmModal.component.js"></script>
+  <script src="./directives/modals/add__user__modal/addUserModal.component.js"></script>
+  <script src="./directives/modals/edit__user__modal/editUserModal.component.js"></script>
+  <script src="./directives/ui/separator.component.js"></script>
+  <script src="./services/modal.service.js"></script>
+</head>
 
-    <login-modal></login-modal>
-    <confirm-modal></confirm-modal>
-    <add-user-modal></add-user-modal>
-    <edit-user-modal></edit-user-modal>
-  </body>
+<body ng-app="app">
+  <header-component></header-component>
+  <div class="full__container">
+    <sidebar-component></sidebar-component>
+    <main ng-view></main>
+  </div>
+
+  <login-modal></login-modal>
+  <confirm-modal></confirm-modal>
+  <add-user-modal></add-user-modal>
+  <edit-user-modal></edit-user-modal>
+</body>
+
 </html>

@@ -24,7 +24,7 @@
   justify-content: space-between;
   gap: 12px;
   align-items: start;
-  min-height: 150px;
+  min-height: 120px;
 
   &:hover {
     background-color: #cecece15;

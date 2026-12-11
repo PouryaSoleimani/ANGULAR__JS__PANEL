@@ -2,101 +2,67 @@
   <!--^ LOGIN__PAGE TITLES -->
   <div class="login__titles">
     <img width="120" src="/assets/images/angular-logo.png" alt="" />
-    <h2>ANGULAR.JS PANEL</h2>
+    <h2 class="JetBrains_Mono">ANGULAR.JS PANEL</h2>
     <p>لطفا برای ادامه وارد شوید.</p>
   </div>
 
   <!--^ LOGIN__PAGE BOX -->
   <div class="login__box">
-    <form
-      name="LoginFormPage"
-      ng-submit="submitHandler(LoginFormPage)"
+    <form name="LoginFormPage" ng-submit="submitHandler(LoginFormPage)"
       ng-valid="(!LoginFormPage.phonenumber.$pristine  && LoginFormPage.phonenumber.$valid) && (!LoginFormPage.password.$pristine  && LoginFormPage.password.$valid) "
-      class="login__form"
-      novalidate
-    >
+      class="login__form" novalidate>
       <div class="input__groups">
         <div class="form__group">
           <label for="username">نام کاربری</label>
-          <input
-            ng-required="true"
-            ng-minlength="5"
-            ng-model="formObject.username"
-            name="username"
-            type="text"
-            data-error="LoginFormPage.username.$error"
-            placeholder=""
-            class="input"
-            ng-class="{
+          <input ng-required="true" ng-minlength="5" ng-model="formObject.username" name="username" type="text"
+            data-error="LoginFormPage.username.$error" placeholder="" class="input" ng-class="{
             'invalid': 
               LoginFormPage.username.$invalid &&
              (LoginFormPage.$submitted || LoginFormPage.username.$touched),
             'valid': 
               LoginFormPage.username.$valid &&
               (LoginFormPage.$submitted || LoginFormPage.username.$touched)
-          }"
-          />
-          <span
-            class="error"
-            ng-show="
+          }" />
+          <span class="error" ng-show="
           LoginFormPage.username.$invalid &&
           (LoginFormPage.$submitted || LoginFormPage.username.$touched)
-        "
-            >نام کاربری معتبر نیست</span
-          >
+        ">نام کاربری معتبر نیست</span>
         </div>
         <div class="form__group">
           <label for="password">رمز عبور</label>
-          <input
-            id="password_input__page"
-            ng-required="true"
-            ng-minlength="5"
-            ng-model="formObject.password"
-            name="password"
-            type="password"
-            placeholder=""
-            class="input"
-            ng-class="{
+          <input id="password_input__page" ng-required="true" ng-minlength="5" ng-model="formObject.password" name="password" type="password"
+            placeholder="" class="input" ng-class="{
             'invalid': 
               LoginFormPage.password.$invalid &&
              (LoginFormPage.$submitted || LoginFormPage.password.$touched),
             'valid': 
               LoginFormPage.password.$valid &&
               (LoginFormPage.$submitted || LoginFormPage.password.$touched)
-          }"
-          />
+          }" />
           <span class="eye show" ng-click="passwordShowToggler()">
             <i ng-if="!vm.showPassword" class="ph ph-eye"></i>
             <i ng-if="vm.showPassword" class="ph ph-eye-slash"></i>
           </span>
-          <span
-            class="error"
-            ng-show="
+          <span class="error" ng-show="
           LoginFormPage.password.$invalid &&
           (LoginFormPage.$submitted || LoginFormPage.password.$touched)
-        "
-            >رمز عبور معتبر نیست</span
-          >
+        ">رمز عبور معتبر نیست</span>
         </div>
       </div>
-      <button
-        ng-disabled="loginForm.$invalid"
-        class="btn blue__btn logout__btn"
-        ng-class="{'disabled': LoginFormPage.$invalid}"
-      >
+      <button ng-disabled="loginForm.$invalid" class="btn blue__btn logout__btn" ng-class="{'disabled': LoginFormPage.$invalid}">
         ورود
       </button>
     </form>
     <span class="bottom__error" ng-if="vm.isShowFormError">
       کاربری با اطلاعات وارد شده یافت نشد!
     </span>
-    <small class="bottom__hint">
-      <span class="sign__up__link">ثبت نام</span>
+    <small class="bottom__hint w-full flex justify-end">
+      <span class="sign__up__link grid justify-end text-md">ثبت نام</span>
     </small>
   </div>
 
   <!--^ LOGIN BOTTOM -->
-  <div class="login__bottom JetBrains Mono" >
+  <div class="login__bottom JetBrains Mono">
     Made By
     <a href="https://github.com/PouryaSoleimani">
       <i class="ph-fill ph-github-logo"></i>

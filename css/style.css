@@ -15,7 +15,7 @@
   --foreground: #111;
   --secondary: #777;
   --slate: oklch(12.9% 0.042 264.695);
-  --violet : #cfb9ff;
+  --violet: #cfb9ff;
 }
 
 // ------------------------------------------------------------------
@@ -61,11 +61,14 @@ body {
 a {
   color: inherit;
   text-decoration: none;
-  transition: all 400ms ease;
+transition: all 400ms ease;
+
   &:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
+    // text-decoration: underline;
+    // text-decoration-color: #cecece;
+    // text-decoration-thickness: 1px;
+    // text-underline-offset: 8px;
+    scale: 1.02;
   }
 }
 
@@ -95,7 +98,7 @@ aside {
   .error {
     position: absolute;
     top: 0;
-    right: 0;
+    left: 0;
     display: grid;
     background-color: var(--danger);
     color: white;
@@ -125,7 +128,7 @@ aside {
     left: 10px;
     top: 50%;
     transform: translateY(2px);
-    background: white;
+    z-index: 2;
     i {
       font-size: 24px;
       color: gray;
@@ -197,13 +200,13 @@ input {
 .bottom__error {
   background-color: var(--danger-light);
   color: var(--danger);
-  border-left: 3px solid var(--danger);
-  padding: 4px 6px;
+  border-right: 2px solid var(--danger);
+  padding: 6px 6px;
   width: 100%;
   display: block;
   margin-block: 8px;
   font-size: 12px;
-  border-radius: 0 4px 4px 0;
+  border-radius: 4px 0px 0px 4px;
 }
 
 .loading {

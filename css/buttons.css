@@ -5,14 +5,13 @@
   cursor: pointer;
   background-color: var(--bg);
   transition: all 400ms ease;
-  font-weight: 700;
+  font-weight: 500;
   font-size: 14px;
   font-family: "JetBrains Mono";
-  height: 35px;
+  height: auto;
   display: flex;
   align-items: center;
   gap: 4px;
-  line-height: 1;
   text-align: center;
 
   &:hover {

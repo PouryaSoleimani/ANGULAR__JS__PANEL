@@ -3,7 +3,7 @@
   <div class="login__titles">
     <img width="120" src="/assets/images/angular-logo.png" alt="" />
     <h2>ANGULAR.JS PANEL</h2>
-    <p>Please Login To Continue</p>
+    <p>لطفا برای ادامه وارد شوید.</p>
   </div>
 
   <!--^ LOGIN__PAGE BOX -->
@@ -17,7 +17,7 @@
     >
       <div class="input__groups">
         <div class="form__group">
-          <label for="username">Username</label>
+          <label for="username">نام کاربری</label>
           <input
             ng-required="true"
             ng-minlength="5"
@@ -42,11 +42,11 @@
           LoginFormPage.username.$invalid &&
           (LoginFormPage.$submitted || LoginFormPage.username.$touched)
         "
-            >Username Invalid</span
+            >نام کاربری صحیح نیست</span
           >
         </div>
         <div class="form__group">
-          <label for="password">Password</label>
+          <label for="password">رمز عبور</label>
           <input
             id="password_input__page"
             ng-required="true"
@@ -75,7 +75,7 @@
           LoginFormPage.password.$invalid &&
           (LoginFormPage.$submitted || LoginFormPage.password.$touched)
         "
-            >Password Invalid</span
+            >رمز عبور صحیح نیست</span
           >
         </div>
       </div>
@@ -84,19 +84,19 @@
         class="btn blue__btn logout__btn"
         ng-class="{'disabled': LoginFormPage.$invalid}"
       >
-        Login
+        ورود
       </button>
     </form>
     <span class="bottom__error" ng-if="vm.isShowFormError">
-      User Didn't Found
+      کاربری با اطلاعات وارد شده یافت نشد!
     </span>
     <small class="bottom__hint">
-      No Account? <span class="sign__up__link">Sign Up</span>
+      <span class="sign__up__link">ثبت نام</span>
     </small>
   </div>
 
   <!--^ LOGIN BOTTOM -->
-  <div class="login__bottom">
+  <div class="login__bottom JetBrains Mono" >
     Made By
     <a href="https://github.com/PouryaSoleimani">
       <i class="ph-fill ph-github-logo"></i>

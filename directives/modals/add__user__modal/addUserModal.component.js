@@ -40,9 +40,7 @@ angular.module("app").component("addUserModal", {
         const result = await $ctrl.insertUser();
         if (result) {
           $ctrl.closeModal();
-
           console.log("ADD USER SUBMIT", result);
-
           const newUsers = await UsersService.getAllUsers();
           console.log("new users =>", newUsers);
           UsersGlobal.setUsers(newUsers);

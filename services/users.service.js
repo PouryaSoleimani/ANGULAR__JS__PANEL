@@ -56,4 +56,27 @@ angular.module("app").service("UsersService", function (supabaseClient, UsersGlo
       console.error('catched error:', error)
     }
   };
+
+  this.editUser = async function (user) {
+    try {
+      const { data, error } = await supabaseClient
+        .from('Users')
+        .update({
+          username: user.username,
+          password: user.password
+        })
+        .eq('id', user.id)
+        .select();
+
+      if (error) {
+        console.error('EDIT USER ERROR:', error)
+      }
+
+      console.log("EDIT USER SUCCESS")
+      return data;
+
+    } catch (error) {
+      console.log('EDIT USER CACHED ERROR', error)
+    }
+  }
 });

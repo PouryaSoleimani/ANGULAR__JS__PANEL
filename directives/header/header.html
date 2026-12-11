@@ -6,30 +6,26 @@
   </div>
   <!-- LINKS -->
   <div class="center flex gap-5">
-    <a class="header__link" href="#/about"
-      >درباره ما
+    <a class="header__link" href="#/about">
+      درباره ما
       <i class="ph-fill ph-info"></i>
     </a>
-    <a class="header__link" href="#/blogs"
-      >بلاگ
+    <a class="header__link" href="#/blogs">
+      بلاگ
       <i class="ph-fill ph-note"></i>
     </a>
-    <a class="header__link" href="#/users"
-      >لیست کاربران
+    <a class="header__link" href="#/users">
+      لیست کاربران
       <i class="ph-fill ph-users"></i>
     </a>
-    <a class="header__link" href="#/home"
-      >صفحه اصلی
+    <a class="header__link" href="#/home">
+      صفحه اصلی
       <i class="ph-fill ph-house"></i>
     </a>
   </div>
   <!-- LOGIN AND REGISTER BUTTONS -->
   <div class="right" ng-if="!userInfos.isUserLoggedIn">
-    <btn
-      text="Login"
-      ng-click="$ctrl.showModal('login__modal')"
-      variant="oklch(68.5% 0.169 237.323)"
-    ></btn>
+    <btn text="Login" ng-click="$ctrl.showModal('login__modal')" variant="oklch(68.5% 0.169 237.323)"></btn>
     <btn text="Register" variant="oklch(62.7% 0.194 149.214)"></btn>
   </div>
   <!-- USER INFOS BOX -->
@@ -38,10 +34,7 @@
       <i class="ph-fill ph-user"></i>
       <small>{{userInfos.username.toUpperCase()}}</small>
     </div>
-    <button
-      ng-click="$ctrl.showModal('confirm__modal')"
-      class="btn danger__btn logout__btn"
-    >
+    <button ng-click="$ctrl.showModal('confirm__modal')" class="btn danger__btn logout__btn">
       <i class="ph ph-sign-out"></i>
     </button>
   </div>

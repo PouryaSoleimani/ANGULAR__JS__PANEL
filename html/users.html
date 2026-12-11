@@ -7,19 +7,12 @@
   <!-- NO USERS -->
   <div class="main__content" ng-show="!vm.loading">
     <div class="no_users_header">
-      <btn
-        ng-click="vm.showModal('add__user__modal')"
-        text="افزودن کاربر جدید"
-        icon="ph-bold ph-plus"
-        class-name="blue__gradient"
-      >
+      <btn ng-click="vm.showModal('add__user__modal')" text="افزودن کاربر جدید" icon="ph-bold ph-plus"
+        class-name="blue__gradient">
       </btn>
     </div>
 
-    <div
-      ng-if="!vm.users.length"
-      class="flex flex-col gap-4 justify-center items-center"
-    >
+    <div ng-if="!vm.users.length" class="flex flex-col gap-4 justify-center items-center">
       <i class="ph-fill ph-users text-6xl text-zinc-300"></i>
       <h4 class="text-4xl text-zinc-300">کاربری یافت نشد!</h4>
     </div>
@@ -33,10 +26,7 @@
           <p class="user__card__name">{{user.username}}</p>
         </div>
         <div class="card__right">
-          <button
-            ng-click="vm.showModal('edit__user__modal' , true , user)"
-            class="btn gray"
-          >
+          <button ng-click="vm.showModal('edit__user__modal' , true , user)" class="btn gray">
             <i class="ph-fill ph-pencil-simple"></i>
           </button>
           <button ng-click="vm.deleteUser(user)" class="btn">

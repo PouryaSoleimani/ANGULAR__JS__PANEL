@@ -13,68 +13,44 @@
       <form novalidate name="editUserForm">
         <div class="form__group mx-4 mt-2">
           <label for="username">نام کاربری</label>
-          <input
-            ng-required="true"
-            ng-minlength="5"
-            ng-model="$ctrl.selectedUser.username"
-            name="username"
-            type="text"
-            data-error="editUserForm.username.$error"
-            placeholder=""
-            class="input"
-            ng-class="{
+          <input ng-required="true" ng-minlength="5" ng-model="$ctrl.selectedUser.username" name="username" type="text"
+            data-error="editUserForm.username.$error" placeholder="" class="input" ng-class="{
             'invalid': 
               editUserForm.username.$invalid &&
              (editUserForm.$submitted || editUserForm.username.$touched),
             'valid': 
               editUserForm.username.$valid &&
               (editUserForm.$submitted || editUserForm.username.$touched)
-          }"
-          />
-          <span
-            class="error"
-            ng-show=" editUserForm.username.$invalid && (editUserForm.$submitted || editUserForm.username.$touched) "
-            >نام کاربری صحیح نیست</span
-          >
+          }" />
+          <span class="error"
+            ng-show=" editUserForm.username.$invalid && (editUserForm.$submitted || editUserForm.username.$touched) ">نام
+            کاربری صحیح نیست</span>
         </div>
         {{$ctrl.formObject.username}}
         <div class="form__group mt-2 mx-4">
           <label for="password">رمز عبور</label>
-          <input
-            id="password_input__edit"
-            ng-required="true"
-            ng-minlength="5"
-            ng-model="$ctrl.selectedUser.password"
-            name="password"
-            type="password"
-            placeholder=""
-            class="input"
-            ng-class="{
+          <input id="password_input__edit" ng-required="true" ng-minlength="5" ng-model="$ctrl.selectedUser.password"
+            name="password" type="password" placeholder="" class="input" ng-class="{
               'invalid': 
                 editUserForm.password.$invalid &&
                (editUserForm.$submitted || editUserForm.password.$touched),
               'valid': 
                 editUserForm.password.$valid &&
                 (editUserForm.$submitted || editUserForm.password.$touched)
-            }"
-          />
+            }" />
           <span class="eye show" ng-click="$ctrl.passwordShowToggler()">
             <i ng-if="!$ctrl.vm.showPassword" class="ph ph-eye"></i>
             <i ng-if="$ctrl.vm.showPassword" class="ph ph-eye-slash"></i>
           </span>
-          <span
-            class="error"
-            ng-show="editUserForm.password.$invalid && (editUserForm.$submitted || editUserForm.password.$touched) "
-          >
+          <span class="error"
+            ng-show="editUserForm.password.$invalid && (editUserForm.$submitted || editUserForm.password.$touched) ">
             رمز عبور صحیح نیست
           </span>
         </div>
 
         <separator></separator>
-        <button
-          ng-click="$ctrl.addUserSubmit()"
-          class="btn full success__btn justify-center mt-2 mx-4 mb-4 submit__add__btn"
-        >
+        <button ng-click="$ctrl.editUserSubmit()"
+          class="btn full success__btn justify-center mt-2 mx-4 mb-4 submit__add__btn">
           ویرایش کاربر
         </button>
       </form>

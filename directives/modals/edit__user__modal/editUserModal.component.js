@@ -39,16 +39,18 @@ angular.module("app").component("editUserModal", {
     };
 
     $ctrl.editUser = async function () {
-      // const result = await UsersService.editUser($ctrl.formObject);
-      // return result;
+      const result = await UsersService.editUser($ctrl.selectedUser);
+      return result;
     };
 
-    $ctrl.addUserSubmit = async function () {
+    $ctrl.editUserSubmit = async function () {
       try {
         const result = await $ctrl.editUser();
         if (result) {
           $ctrl.closeModal();
-
+          const newUsers = await UsersService.getAllUsers();
+          console.log("new users after edit =>", newUsers);
+          UsersGlobal.setUsers(newUsers);
           console.log("EDIT USER SUBMIT", result);
         }
       } catch (error) {

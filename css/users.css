@@ -13,10 +13,10 @@
 }
 
 .user__card {
-  border: 1px solid var(--border);
+  outline: 2px solid var(--border);
   padding: 8px 8px 8px 8px;
   border-radius: 12px;
-  box-shadow: 0 0 2px #00000030;
+  box-shadow: 0 0 6px #df62fb7b;
   transition: all 250ms ease;
   cursor: pointer;
   display: flex;
@@ -28,7 +28,7 @@
 
   &:hover {
     background-color: #cecece15;
-    border-color: rgb(188, 183, 183);
+    outline-color: rgb(230, 200, 254);
   }
 
   .card__left {
@@ -61,13 +61,17 @@
   }
 
   .btn {
-    border-radius: 6px;
-    height: 32px;
-    width: 32px;
     display: grid;
     justify-content: center;
+    padding: 8px;
+    border-radius: 8px;
+
+    &:hover {
+      background-color: #cecece50;
+    }
     i {
-      font-size: 16px;
+      font-size: 18px;
+      color: var(--danger);
     }
   }
 }

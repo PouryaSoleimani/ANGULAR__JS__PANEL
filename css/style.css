@@ -6,7 +6,7 @@
 
 :root {
   --border: #ececec;
-  --danger: oklch(50.5% 0.213 27.518);
+  --danger: #e13136;
   --danger-hover: oklch(57.7% 0.245 27.325);
   --danger-light: oklch(96.9% 0.015 12.422);
   --success: oklch(59.6% 0.145 163.225);
@@ -53,6 +53,7 @@ body {
   display: grid;
   min-height: calc(100dvh - 100px);
   align-content: start;
+  position: relative;
 }
 
 a {
@@ -200,4 +201,21 @@ input {
   margin-block: 8px;
   font-size: 12px;
   border-radius: 0 4px 4px 0;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  gap: 8px;
+  justify-content: center;
+  background: white;
+  border-radius: 16px;
+  font-size: 20px;
+  color: #cecece;
+  i {
+    font-size: 50px;
+  }
 }

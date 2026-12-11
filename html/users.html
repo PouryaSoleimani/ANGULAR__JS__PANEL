@@ -1,5 +1,8 @@
 <section class="content flex flex-col">
-  <div ng-show="vm.loading" class="absolute inset-0 grid place-items-center">LOADING</div>
+  <div ng-show="vm.loading" class="loading">
+    <i class="ph ph-spinner animate-spin"></i>
+    LOADING
+  </div>
   <!-- NO USERS -->
   <div class="main__content" ng-show="!vm.loading">
     <div class="no_users_header">
@@ -12,8 +15,15 @@
 
     <div ng-if="vm.users.length" class="user__boxes__wrapper">
       <div class="user__card" ng-repeat="user in vm.users">
-        <div class="user__card__avatar"><i class="ph-fill ph-user"></i></div>
-        <p class="user__card__name">{{user.username}}</p>
+        <div class="card__left">
+          <div class="user__card__avatar"><i class="ph-fill ph-user"></i></div>
+          <p class="user__card__name">{{user.username}}</p>
+        </div>
+        <div class="card__right">
+          <button class="btn danger__btn">
+            <i class="ph ph-x"></i>
+          </button>
+        </div>
       </div>
     </div>
   </div>

@@ -14,17 +14,25 @@
 
 .user__card {
   border: 1px solid var(--border);
-  padding: 16px;
+  padding: 8px 12px 8px 8px;
   border-radius: 12px;
   box-shadow: 0 0 2px #00000030;
   transition: all 250ms ease;
   cursor: pointer;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
+
   &:hover {
     background-color: #cecece15;
     border-color: rgb(56, 56, 56);
+  }
+
+  .card__left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
 
   .user__card__avatar {
@@ -39,6 +47,17 @@
     i {
       font-size: 24px;
       color: #333;
+    }
+  }
+
+  .btn {
+    border-radius: 16px;
+    height: 32px;
+    width: 32px;
+    display: grid;
+    justify-content: center;
+    i {
+      font-size: 16px;
     }
   }
 }

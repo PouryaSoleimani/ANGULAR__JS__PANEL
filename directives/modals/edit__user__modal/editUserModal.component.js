@@ -5,7 +5,7 @@ angular.module("app").component("editUserModal", {
     onSubmitSuccess: "&",
   },
 
-  controller: function (ModalService, UsersService, selectedUser) {
+  controller: function (ModalService, UsersService, selectedUser, UsersGlobal) {
     var $ctrl = this;
 
 
@@ -48,10 +48,10 @@ angular.module("app").component("editUserModal", {
         const result = await $ctrl.editUser();
         if (result) {
           $ctrl.closeModal();
+          console.log("EDIT USER SUBMIT", result);
           const newUsers = await UsersService.getAllUsers();
           console.log("new users after edit =>", newUsers);
           UsersGlobal.setUsers(newUsers);
-          console.log("EDIT USER SUBMIT", result);
         }
       } catch (error) {
         console.error("ADD USER ERROR:", error);

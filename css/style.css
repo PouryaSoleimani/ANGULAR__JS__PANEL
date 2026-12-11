@@ -9,9 +9,9 @@
   --border: #ececec;
   --danger: #e13136;
   --danger-hover: oklch(57.7% 0.245 27.325);
-  --danger-light: oklch(96.9% 0.015 12.422);
-  --success: oklch(59.6% 0.145 163.225);
-  --success-light: oklch(97.9% 0.021 166.113);
+  --danger-light: oklch(95.5% 0.01194 10.482);
+  --success: oklch(67.184% 0.18294 149.055);
+  --success-light: oklch(97.677% 0.00743 165.763);
   --foreground: #111;
   --secondary: #777;
   --slate: oklch(12.9% 0.042 264.695);

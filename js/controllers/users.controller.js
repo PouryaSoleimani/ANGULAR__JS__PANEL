@@ -39,9 +39,11 @@
           const users = await UsersService.getAllUsers();
           UsersGlobal.setUsers(users);
           return users;
-        } catch (error) {
+        }
+        catch (error) {
           console.error(error);
-        } finally {
+        }
+        finally {
           $scope.vm.loading = false;
           if (!$scope.$$phase) {
             $scope.$apply();

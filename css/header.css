@@ -29,13 +29,13 @@
 }
 
 .right.user__box {
-  gap: 12px;
+  gap: 8px;
 }
 
 .user__infos__box {
-  outline: 2px solid #cfcdcd77;
-  padding: 2px 12px 2px 2px;
-  border-radius: 6px;
+  outline: 1px solid #cecece50;
+  padding: 4px 12px 4px 6px;
+  border-radius: 100px;
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 8px;
@@ -47,10 +47,10 @@
 
   i {
     background-color: var(--border);
-    font-size: 24px;
-    width: 40px;
-    height: 40px;
-    border-radius: 4px;
+    font-size: 20px;
+    width: 30px;
+    height: 30px;
+    border-radius: 40px;
     color: var(--foreground);
     display: grid;
     align-items: center;

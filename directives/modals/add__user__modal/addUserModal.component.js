@@ -44,7 +44,7 @@ angular.module("app").component("addUserModal", {
           console.log("ADD USER SUBMIT", result);
 
           const newUsers = await UsersService.getAllUsers();
-          console.log('new users =>' , newUsers)
+          console.log("new users =>", newUsers);
           UsersGlobal.setUsers(newUsers);
         }
       } catch (error) {

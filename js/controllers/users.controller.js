@@ -15,7 +15,12 @@
         users: UsersGlobal.getUsers(),
       };
 
-      $scope.getUsers = async function () {
+      $scope.vm.showModal = function (modalID) {
+        console.log("OPEN MODAL", modalID);
+        ModalService.open(modalID);
+      };
+
+      $scope.vm.getUsers = async function () {
         try {
           const users = await UsersService.getAllUsers();
           $scope.$applyAsync(() => {
@@ -28,19 +33,18 @@
         console.log("UsersGlobal =>", $scope.vm.users);
       };
 
+      $scope.vm.deleteUser = function (user) {
+        console.log({ user });
+      };
+
       $scope.init = function () {
-        $scope.getUsers();
+        $scope.vm.getUsers();
         $timeout(() => {
           $scope.vm.loading = false;
         }, 1000);
       };
 
       $scope.init();
-
-      $scope.vm.showModal = function (modalID) {
-        console.log("OPEN MODAL", modalID);
-        ModalService.open(modalID);
-      };
     },
   ]);
 })();

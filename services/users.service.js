@@ -1,4 +1,4 @@
-angular.module("app").service("UsersService", function (supabaseClient) {
+angular.module("app").service("UsersService", function (supabaseClient, UsersGlobal) {
   this.getAllUsers = async function () {
     try {
       const { data, error } = await supabaseClient.from("Users").select("*");
@@ -24,25 +24,33 @@ angular.module("app").service("UsersService", function (supabaseClient) {
         return;
       }
       console.log("✅ Inserted User:", data);
-      return data;
+      const newData = await this.getAllUsers()
+      console.log({ newData })
+      UsersGlobal.setUsers(newData);
+      return newData
     } catch (error) {
       console.warn("ERROR IN CATCH:", error);
     }
   };
 
-  this.deleteUser = async function ({ id } = userObject) {
+  this.deleteUser = async function (id) {
     try {
       const { data, error } = await supabaseClient
         .from("Users")
         .delete()
-        .eq("id", id)
-        .select();
+        .eq("id", +id)
+        .select("*");
 
       if (error) {
         console.error('delete user error:', error)
       }
 
-      console.log('user deleted:', userObject)
+      if (!data || data.length === 0) {
+        console.warn("No users Deleted", { id, data });
+        return;
+      }
+
+      console.log('user deleted:', id, data, error)
       return data
     } catch (error) {
       console.error('catched error:', error)

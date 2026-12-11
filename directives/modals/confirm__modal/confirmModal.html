@@ -1,21 +1,17 @@
 <div class="modal__wrapper" id="confirm__modal">
   <div class="modal__content">
     <div class="modal__header">
-      <h4>Logout</h4>
+      <h4>خروج از حساب کاربری</h4>
       <button class="btn danger__btn close__btn" ng-click="$ctrl.closeModal()">
         <i class="ph ph-x"></i>
       </button>
     </div>
     <div class="modal__body">
-      <h4>Are you sure to Logout?</h4>
+      <h4>آیا از خروج مطمئن هستید؟</h4>
     </div>
     <div class="modal__footer">
-      <button ng-click="$ctrl.logoutHandler()" class="btn danger__btn">
-        Logout
-      </button>
-      <button ng-click="$ctrl.closeModal()" class="btn outline__btn">
-        Cancel
-      </button>
+      <button ng-click="$ctrl.logoutHandler()" class="btn danger__btn">خروج</button>
+      <button ng-click="$ctrl.closeModal()" class="btn outline__btn">بستن</button>
     </div>
   </div>
 </div>

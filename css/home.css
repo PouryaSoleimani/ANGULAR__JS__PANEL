@@ -1,0 +1,19 @@
+.home__buttons__wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
+.home__module__btn {
+  display: grid;
+  border: 3px solid #cecece;
+  border-radius: 12px;
+  padding: 16px;
+  min-height: 200px;
+  font-size: 14px;
+
+  &.indigo {
+    &:hover {
+      border-color: var(--violet);
+    }
+  }
+}

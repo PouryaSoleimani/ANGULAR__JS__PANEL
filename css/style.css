@@ -3,6 +3,7 @@
 @import url("/css/login.css");
 @import url("/css/header.css");
 @import url("/css/users.css");
+@import url("/css/home.css");
 
 :root {
   --border: #ececec;
@@ -14,6 +15,7 @@
   --foreground: #111;
   --secondary: #777;
   --slate: oklch(12.9% 0.042 264.695);
+  --violet : #cfb9ff;
 }
 
 // ------------------------------------------------------------------
@@ -31,8 +33,8 @@
 body {
   width: calc(100% - 24px);
   margin-inline: auto;
-  font-family: "JetBrains Mono";
-  font-weight: 600;
+  font-family: "Estedad-VF";
+  font-weight: 500;
   background-color: #eee;
   overflow-y: hidden;
   color: var(--foreground);
@@ -120,9 +122,10 @@ aside {
   .eye {
     cursor: pointer;
     position: absolute;
-    right: 10px;
+    left: 10px;
     top: 50%;
-    transform: translateY(2.5px);
+    transform: translateY(2px);
+    background: white;
     i {
       font-size: 24px;
       color: gray;

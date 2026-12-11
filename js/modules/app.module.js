@@ -7,17 +7,23 @@
     username: "",
   });
 
-  angular.module("app").service("UsersGlobal", function () {
-    this.users = [];
+  angular.module("app").service("UsersGlobal", [
+    "$rootScope",
+    function ($rootScope) {
+      this.users = [];
 
-    this.setUsers = function (users) {
-      this.users = users;
-    };
+      this.setUsers = function (users) {
+        this.users = users || [];
+        if (!$rootScope.$$phase) {
+          $rootScope.$apply();
+        }
+      };
 
-    this.getUsers = function () {
-      return this.users;
-    };
-  });
+      this.getUsers = function () {
+        return this.users;
+      };
+    },
+  ]);
 
   app.config([
     "$routeProvider",

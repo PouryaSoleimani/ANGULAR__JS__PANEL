@@ -29,4 +29,23 @@ angular.module("app").service("UsersService", function (supabaseClient) {
       console.warn("ERROR IN CATCH:", error);
     }
   };
+
+  this.deleteUser = async function ({ id } = userObject) {
+    try {
+      const { data, error } = await supabaseClient
+        .from("Users")
+        .delete()
+        .eq("id", id)
+        .select();
+
+      if (error) {
+        console.error('delete user error:', error)
+      }
+
+      console.log('user deleted:', userObject)
+      return data
+    } catch (error) {
+      console.error('catched error:', error)
+    }
+  };
 });

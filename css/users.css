@@ -24,6 +24,7 @@
   justify-content: space-between;
   gap: 12px;
   align-items: start;
+  min-height: 150px;
 
   &:hover {
     background-color: #cecece15;
@@ -41,7 +42,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    align-self: center;
+    align-self: start;
   }
 
   .user__card__avatar {

@@ -1,19 +1,69 @@
 .home__buttons__wrapper {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 12px;
 }
 
 .home__module__btn {
   display: grid;
-  border: 3px solid #cecece;
+  border: 2px solid #cecece;
   border-radius: 12px;
   padding: 16px;
   min-height: 200px;
   font-size: 14px;
+  transition: all 0.4s ease;
 
   &.indigo {
     &:hover {
       border-color: var(--violet);
+    }
+  }
+
+  &.green {
+    &:hover {
+      border-color: #81eca8;
+    }
+  }
+
+  &.black {
+    &:hover {
+      border-color: #8a8989;
+    }
+  }
+
+  &.blue {
+    &:hover {
+      border-color: #86a9f4;
+    }
+  }
+
+  &.yellow {
+    &:hover {
+      border-color: #ffc108;
+    }
+  }
+
+  &.red {
+    &:hover {
+      border-color: #f45e5b;
+    }
+  }
+
+  &.cyan {
+    &:hover {
+      border-color: #7ef0f4;
+    }
+  }
+
+  &.pink {
+    &:hover {
+      border-color: #f894f3;
+    }
+  }
+
+  &.orange {
+    &:hover {
+      border-color: #ff7b00;
     }
   }
 }

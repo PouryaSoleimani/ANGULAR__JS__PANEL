@@ -12,7 +12,6 @@
       };
 
       $scope.init = function () {
-        console.log("LOGIN PAGE INIT");
       };
 
       $scope.closeModal = function () {

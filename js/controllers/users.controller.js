@@ -5,7 +5,8 @@
     "UsersService",
     "ModalService",
     "UsersGlobal",
-    function ($scope, UsersService, ModalService, UsersGlobal) {
+    "selectedUser",
+    function ($scope, UsersService, ModalService, UsersGlobal, selectedUser) {
       $scope.vm = {
         loading: true,
         users: UsersGlobal.getUsers(),
@@ -22,8 +23,15 @@
       );
 
 
-      $scope.vm.showModal = function (modalID) {
+      $scope.vm.showModal = function (modalID, isEditMode, user) {
         ModalService.open(modalID);
+        console.log('modal open')
+        if (isEditMode) {
+          selectedUser.id = user.id;
+          selectedUser.username = user.username;
+          selectedUser.password = user.password;
+          console.log({ selectedUser, user })
+        }
       };
 
       $scope.vm.getUsers = async function () {

@@ -63,12 +63,19 @@
   .btn {
     display: grid;
     justify-content: center;
-    padding: 8px;
+    padding: 4px;
     border-radius: 8px;
+
+    &.gray {
+      i {
+        color: #777;
+      }
+    }
 
     &:hover {
       background-color: #cecece50;
     }
+
     i {
       font-size: 18px;
       color: var(--danger);

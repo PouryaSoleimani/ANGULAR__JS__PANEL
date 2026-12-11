@@ -7,6 +7,11 @@
     username: "",
   });
 
+  app.constant("selectedUser", {
+    username: '',
+    password: ''
+  })
+
   angular.module("app").service("UsersGlobal", [
     "$rootScope",
     function ($rootScope) {

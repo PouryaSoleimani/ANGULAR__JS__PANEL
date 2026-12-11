@@ -33,6 +33,12 @@
           <p class="user__card__name">{{user.username}}</p>
         </div>
         <div class="card__right">
+          <button
+            ng-click="vm.showModal('edit__user__modal' , true , user)"
+            class="btn gray"
+          >
+            <i class="ph-fill ph-pencil-simple"></i>
+          </button>
           <button ng-click="vm.deleteUser(user)" class="btn">
             <i class="ph-fill ph-trash"></i>
           </button>

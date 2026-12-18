@@ -4,7 +4,7 @@
   angular.module('app').service(serviceName, [
     "supabaseClient", "MeetingsGlobal",
     function (supabaseClient, MeetingsGlobal) {
-      
+
       this.getAllMeetings = async function () {
         try {
           const { data, error } = await supabaseClient

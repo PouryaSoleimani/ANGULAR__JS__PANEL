@@ -30,20 +30,22 @@
     },
   ]);
 
-  app.service("MeetingsGlobal", ["$rootScope", function ($rootScope) {
-    this.meetings = [];
+  app.service("MeetingsGlobal", [
+    "$rootScope",
+    function ($rootScope) {
+      this.meetings = [];
 
-    this.setMeetings = function (meetings) {
-      this.meetings = meetings || [];
-      if (!$rootScope.$$phase) {
-        $rootScope.$apply();
+      this.setMeetings = function (meetings) {
+        this.meetings = meetings || [];
+        if (!$rootScope.$$phase) {
+          $rootScope.$apply();
+        }
       }
-    }
 
-    this.getMeetings = function () {
-      return this.meetings;
-    }
-  }])
+      this.getMeetings = function () {
+        return this.meetings;
+      }
+    }])
 
   app.config([
     "$routeProvider",

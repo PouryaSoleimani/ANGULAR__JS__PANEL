@@ -22,15 +22,14 @@
               editUserForm.username.$valid &&
               (editUserForm.$submitted || editUserForm.username.$touched)
           }" />
-          <span class="error"
-            ng-show=" editUserForm.username.$invalid && (editUserForm.$submitted || editUserForm.username.$touched) ">نام
+          <span class="error" ng-show=" editUserForm.username.$invalid && (editUserForm.$submitted || editUserForm.username.$touched) ">نام
             کاربری معتبر نیست</span>
         </div>
         {{$ctrl.formObject.username}}
         <div class="form__group mt-2 mx-4">
           <label for="password">رمز عبور</label>
-          <input id="password_input__edit" ng-required="true" ng-minlength="5" ng-model="$ctrl.selectedUser.password"
-            name="password" type="password" placeholder="" class="input" ng-class="{
+          <input id="password_input__edit" ng-required="true" ng-minlength="5" ng-model="$ctrl.selectedUser.password" name="password" type="password"
+            placeholder="" class="input" ng-class="{
               'invalid': 
                 editUserForm.password.$invalid &&
                (editUserForm.$submitted || editUserForm.password.$touched),
@@ -42,15 +41,12 @@
             <i ng-if="!$ctrl.vm.showPassword" class="ph ph-eye"></i>
             <i ng-if="$ctrl.vm.showPassword" class="ph ph-eye-slash"></i>
           </span>
-          <span class="error"
-            ng-show="editUserForm.password.$invalid && (editUserForm.$submitted || editUserForm.password.$touched) ">
+          <span class="error" ng-show="editUserForm.password.$invalid && (editUserForm.$submitted || editUserForm.password.$touched) ">
             رمز عبور معتبر نیست
           </span>
         </div>
-
         <separator></separator>
-        <button ng-click="$ctrl.editUserSubmit()"
-          class="btn full success__btn justify-center mt-2 mx-4 mb-4 submit__add__btn">
+        <button ng-click="$ctrl.editUserSubmit()" class="btn full success__btn justify-center mt-2 mx-4 mb-4 submit__add__btn">
           ویرایش کاربر
         </button>
       </form>

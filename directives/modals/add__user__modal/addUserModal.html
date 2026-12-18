@@ -13,68 +13,41 @@
       <form novalidate name="addUserForm">
         <div class="form__group mx-4 mt-2">
           <label for="username">نام کاربری</label>
-          <input
-            ng-required="true"
-            ng-minlength="5"
-            ng-model="$ctrl.formObject.username"
-            name="username"
-            type="text"
-            data-error="addUserForm.username.$error"
-            placeholder=""
-            class="input"
-            ng-class="{
+          <input ng-required="true" ng-minlength="5" ng-model="$ctrl.formObject.username" name="username" type="text"
+            data-error="addUserForm.username.$error" placeholder="" class="input" ng-class="{
             'invalid': 
               addUserForm.username.$invalid &&
              (addUserForm.$submitted || addUserForm.username.$touched),
             'valid': 
               addUserForm.username.$valid &&
               (addUserForm.$submitted || addUserForm.username.$touched)
-          }"
-          />
-          <span
-            class="error"
-            ng-show=" addUserForm.username.$invalid && (addUserForm.$submitted || addUserForm.username.$touched) "
-            >نام کاربری معتبر نیست</span
-          >
+          }" />
+          <span class="error" ng-show=" addUserForm.username.$invalid && (addUserForm.$submitted || addUserForm.username.$touched) ">نام کاربری معتبر
+            نیست</span>
         </div>
 
         <div class="form__group mt-2 mx-4">
           <label for="password">رمز عبور</label>
-          <input
-            id="password_input__add"
-            ng-required="true"
-            ng-minlength="5"
-            ng-model="$ctrl.formObject.password"
-            name="password"
-            type="password"
-            placeholder=""
-            class="inpu"
-            ng-class="{
+          <input id="password_input__add" ng-required="true" ng-minlength="5" ng-model="$ctrl.formObject.password" name="password" type="password"
+            placeholder="" class="input" ng-class="{
               'invalid': 
                 addUserForm.password.$invalid &&
                (addUserForm.$submitted || addUserForm.password.$touched),
               'valid': 
                 addUserForm.password.$valid &&
                 (addUserForm.$submitted || addUserForm.password.$touched)
-            }"
-          />
+            }" />
           <span class="eye show" ng-click="$ctrl.passwordShowToggler()">
             <i ng-if="!$ctrl.vm.showPassword" class="ph ph-eye"></i>
             <i ng-if="$ctrl.vm.showPassword" class="ph ph-eye-slash"></i>
           </span>
-          <span
-            class="error"
-            ng-show="addUserForm.password.$invalid && (addUserForm.$submitted || addUserForm.password.$touched) "
-          >
+          <span class="error" ng-show="addUserForm.password.$invalid && (addUserForm.$submitted || addUserForm.password.$touched) ">
             رمز عبور معتبر نیست
           </span>
         </div>
 
         <separator></separator>
-        <button
-          ng-click="$ctrl.addUserSubmit()"
-          class="btn full success__btn justify-center mt-2 mx-4 mb-4 submit__add__btn"
-        >
+        <button ng-click="$ctrl.addUserSubmit()" class="btn full success__btn justify-center mt-2 mx-4 mb-4 submit__add__btn">
           ثبت کاربر
         </button>
       </form>

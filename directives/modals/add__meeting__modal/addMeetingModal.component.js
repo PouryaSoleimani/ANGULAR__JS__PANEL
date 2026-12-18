@@ -6,11 +6,11 @@
 
     bindings: {},
 
-    controller: ["ModalService", 'ToastService', function (ModalService, ToastService) {
+    controller: ["ModalService", 'ToastService', "$timeout", function (ModalService, ToastService, $timeout) {
       var $ctrl = this;
 
       $ctrl.meetingFormObject = {
-        title: '',
+        meetingTitle: '',
         timeHour: 12
       }
 
@@ -18,18 +18,25 @@
         ModalService.close("add__meeting__modal");
       };
 
-      $ctrl.addMeetingSubmitHandler = function () {
+      $ctrl.addMeetingSubmitHandler = function (addMeetingForm) {
         console.log($ctrl.meetingFormObject)
-        $ctrl.closeModal()
-        ToastService.showToast()
-        $timeout(function () {
-          $ctrl.meetingFormObject = {
-            title: '',
-            timeHour: 12
+        $ctrl.closeModal();
+        console.log('add meeting form', addMeetingForm)
+        ToastService.showToast('جلسه شما در لیست جلسات ثبت گردید.');
+        $ctrl.meetingFormObject = {
+          meetingTitle: '',
+          timeHour: 12
+        };
+        addMeetingForm.$setPristine();
+        addMeetingForm.$setUntouched();
+        angular.forEach(addMeetingForm, function (field) {
+          if (field && field.$setPristine) {
+            field.$setPristine();
+            field.$setUntouched();
           }
-        }, 200)
-      }
+        });
 
+      }
 
       $ctrl.init = function () {
         console.log('ADD MEETING MODAL')

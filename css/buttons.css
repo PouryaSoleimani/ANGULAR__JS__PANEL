@@ -15,11 +15,7 @@
   text-align: center;
 
   &:hover {
-    background-color: color-mix(
-      in srgb,
-      var(--bg) 70%,
-      rgba(255, 255, 255, 0.516) 30%
-    );
+    background-color: color-mix(in srgb, var(--bg) 70%, rgba(255, 255, 255, 0.516) 30%);
   }
 
   &.full {
@@ -109,6 +105,11 @@
 
   &.submit__add__btn {
     width: calc(100% - 32px);
+
+    &.disabled {
+      opacity: 50;
+      background-color: rgba(168, 168, 168, 0.763);
+    }
   }
 
   &.blue__gradient {

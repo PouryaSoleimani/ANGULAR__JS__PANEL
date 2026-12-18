@@ -8,13 +8,17 @@
       <button class="btn danger__btn" ng-click="$ctrl.closeModal()">بستن</button>
     </div>
     <div class="modal__body p-0! px-0">
-      <form novalidate name="addMeetingForm">
+      <form
+        novalidate
+        name="addMeetingForm"
+        ng-submit="$ctrl.addMeetingSubmitHandler(addMeetingForm)"
+      >
         <div class="form__group mx-4 mt-2">
           <label for="username">عنوان جلسه</label>
           <input
             ng-required="true"
             ng-minlength="5"
-            ng-model="$ctrl.meetingFormObject.title"
+            ng-model="$ctrl.meetingFormObject.meetingTitle"
             name="meetingTitle"
             type="text"
             data-error="addMeetingForm.meetingTitle.$error"
@@ -23,7 +27,7 @@
             ng-class="{
             'invalid': 
               addMeetingForm.meetingTitle.$invalid &&
-             (addMeetingForm.$submitted || addMeetingForm.meetingTitle.$touched),
+             (addMeetingForm.$submitted || addMeetingForm.meetingTitle.$touched || !addMeetingForm.meetingTitle.$pristine ),
             'valid': 
               addMeetingForm.meetingTitle.$valid &&
               (addMeetingForm.$submitted || addMeetingForm.meetingTitle.$touched)
@@ -50,7 +54,8 @@
             ng-class="{
               'invalid': 
                 addMeetingForm.timeHour.$invalid &&
-               (addMeetingForm.$submitted || addMeetingForm.timeHour.$touched),
+               (addMeetingForm.$submitted || addMeetingForm.timeHour.$touched) || 
+               (!addMeetingForm.timeHour.$pristine),
               'valid': 
                 addMeetingForm.timeHour.$valid &&
                 (addMeetingForm.$submitted || addMeetingForm.timeHour.$touched)
@@ -66,7 +71,9 @@
 
         <separator></separator>
         <button
-          ng-click="$ctrl.addMeetingSubmitHandler()"
+          ng-disabled="addMeetingForm.$invalid"
+          ng-class="{'disabled': addMeetingForm.$invalid}"
+          type="submit"
           class="btn full success__btn justify-center mt-2 mx-4 mb-4 submit__add__btn"
         >
           افزودن جلسه

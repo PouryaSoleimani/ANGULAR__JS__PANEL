@@ -233,14 +233,24 @@ input {
 #TOAST {
   position: absolute;
   top: 20px;
-  right: -100%;
+  right: -20%;
   background-color: white;
-  width: 300px;
-  height: 100px;
-  border-radius: 15px;
-  border: 1px solid #cccccc50;
+  width: 295px;
+  height: auto;
+  padding: 8px ;
+  min-height: 50px;
+  border-radius: 8px;
+  // outline: 3px solid #cccccc;
+  box-shadow: 0 0 0 4px #cccccc;
   transition: all 500ms ease-in-out;
+  display: grid;
+  place-items: center;
+  line-height: 2;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+
   &.show {
-    right: 20px;
+    right: 16px;
   }
 }

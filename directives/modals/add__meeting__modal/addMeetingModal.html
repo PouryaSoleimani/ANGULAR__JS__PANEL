@@ -14,55 +14,51 @@
           <input
             ng-required="true"
             ng-minlength="5"
-            ng-model="$ctrl.formObject.username"
-            name="username"
+            ng-model="$ctrl.meetingFormObject.title"
+            name="meetingTitle"
             type="text"
-            data-error="addMeetingForm.username.$error"
+            data-error="addMeetingForm.meetingTitle.$error"
             placeholder=""
             class="input"
             ng-class="{
             'invalid': 
-              addMeetingForm.username.$invalid &&
-             (addMeetingForm.$submitted || addMeetingForm.username.$touched),
+              addMeetingForm.meetingTitle.$invalid &&
+             (addMeetingForm.$submitted || addMeetingForm.meetingTitle.$touched),
             'valid': 
-              addMeetingForm.username.$valid &&
-              (addMeetingForm.$submitted || addMeetingForm.username.$touched)
+              addMeetingForm.meetingTitle.$valid &&
+              (addMeetingForm.$submitted || addMeetingForm.meetingTitle.$touched)
           }"
           />
           <span
             class="error"
-            ng-show=" addMeetingForm.username.$invalid && (addMeetingForm.$submitted || addMeetingForm.username.$touched) "
+            ng-show=" addMeetingForm.meetingTitle.$invalid && (addMeetingForm.$submitted || addMeetingForm.meetingTitle.$touched) "
             >عنوان جلسه معتبر نیست</span
           >
         </div>
 
         <div class="form__group mt-2 mx-4">
-          <label for="password">ساعت برگزاری</label>
+          <label for="hour">ساعت برگزاری</label>
           <input
-            id="password_input__add"
             ng-required="true"
-            ng-minlength="5"
-            ng-model="$ctrl.formObject.password"
-            name="password"
-            type="password"
+            ng-minlength="1"
+            ng-maxlength="2"
+            ng-model="$ctrl.meetingFormObject.timeHour"
+            name="timeHour"
+            type="number"
             placeholder=""
             class="input"
             ng-class="{
               'invalid': 
-                addMeetingForm.password.$invalid &&
-               (addMeetingForm.$submitted || addMeetingForm.password.$touched),
+                addMeetingForm.timeHour.$invalid &&
+               (addMeetingForm.$submitted || addMeetingForm.timeHour.$touched),
               'valid': 
-                addMeetingForm.password.$valid &&
-                (addMeetingForm.$submitted || addMeetingForm.password.$touched)
+                addMeetingForm.timeHour.$valid &&
+                (addMeetingForm.$submitted || addMeetingForm.timeHour.$touched)
             }"
           />
-          <span class="eye show" ng-click="">
-            <i ng-if="!$ctrl.vm.showPassword" class="ph ph-eye"></i>
-            <i ng-if="$ctrl.vm.showPassword" class="ph ph-eye-slash"></i>
-          </span>
           <span
             class="error"
-            ng-show="addMeetingForm.password.$invalid && (addMeetingForm.$submitted || addMeetingForm.password.$touched) "
+            ng-show="addMeetingForm.timeHour.$invalid && (addMeetingForm.$submitted || addMeetingForm.timeHour.$touched) "
           >
             ساعت برگزاری معتبر نیست
           </span>
@@ -70,7 +66,7 @@
 
         <separator></separator>
         <button
-          ng-click=""
+          ng-click="$ctrl.addMeetingSubmitHandler()"
           class="btn full success__btn justify-center mt-2 mx-4 mb-4 submit__add__btn"
         >
           افزودن جلسه

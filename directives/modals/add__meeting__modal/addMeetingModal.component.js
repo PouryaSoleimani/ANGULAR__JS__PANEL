@@ -6,16 +6,35 @@
 
     bindings: {},
 
-    controller: ["ModalService", function (ModalService) {
+    controller: ["ModalService", 'ToastService', function (ModalService, ToastService) {
       var $ctrl = this;
 
-      $ctrl.init = function () {
-        console.log('ADD MEETING MODAL')
+      $ctrl.meetingFormObject = {
+        title: '',
+        timeHour: 12
       }
 
       $ctrl.closeModal = function () {
         ModalService.close("add__meeting__modal");
       };
+
+      $ctrl.addMeetingSubmitHandler = function () {
+        console.log($ctrl.meetingFormObject)
+        $ctrl.closeModal()
+        ToastService.showToast()
+        $timeout(function () {
+          $ctrl.meetingFormObject = {
+            title: '',
+            timeHour: 12
+          }
+        }, 200)
+      }
+
+
+      $ctrl.init = function () {
+        console.log('ADD MEETING MODAL')
+      }
+
 
       $ctrl.init()
     }]

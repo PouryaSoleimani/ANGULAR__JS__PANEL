@@ -1,0 +1,5 @@
+#meetings__main__content {
+  border: 1px solid lightgray;
+  display: grid;
+  align-items: start;
+}

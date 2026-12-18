@@ -1,10 +1,23 @@
 <section class="content">
   <!-- LOADING -->
-  <loading-component loading="vm.loading"></loading-component>
+  <loading-component ng-if="vm.loading" loading="vm.loading"></loading-component>
 
   <!-- MAIN CONTENT -->
   <div id="meetings__main__content">
-    جلسات
+    <!-- NO USERS -->
+    <div class="no_users_header">
+      <btn
+        ng-click="vm.showModal('add__meeting__modal')"
+        text="افزودن جلسه جدید"
+        icon="ph-bold ph-plus"
+        class-name="blue__gradient"
+      >
+      </btn>
+    </div>
+
+    <div class="flex flex-col gap-4 justify-center items-center" ng-if="!vm.users.length">
+      <i class="ph-fill ph-desk text-6xl text-zinc-300"></i>
+      <h4 class="text-xl text-zinc-200">جلسه ای یافت نشد!</h4>
+    </div>
   </div>
-  
 </section>

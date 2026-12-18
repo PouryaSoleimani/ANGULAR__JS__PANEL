@@ -4,8 +4,9 @@
     <i class="ph ph-spinner animate-spin"></i>
     در حال بارگذاری ...
   </div>
-  <!-- NO USERS -->
+  <!-- MAIN CONTENT -->
   <div class="main__content" ng-show="!vm.loading">
+    <!-- NO USERS -->
     <div class="no_users_header">
       <btn ng-click="vm.showModal('add__user__modal')" text="افزودن کاربر جدید" icon="ph-bold ph-plus" class-name="blue__gradient">
       </btn>
@@ -13,9 +14,10 @@
 
     <div ng-if="!vm.users.length" class="flex flex-col gap-4 justify-center items-center">
       <i class="ph-fill ph-users text-6xl text-zinc-300"></i>
-      <h4 class="text-4xl text-zinc-300">کاربری یافت نشد!</h4>
+      <h4 class="text-xl text-zinc-200">کاربری یافت نشد!</h4>
     </div>
 
+    <!-- USERS BOXES WRAPPER -->
     <div ng-if="vm.users.length" class="user__boxes__wrapper">
       <div class="user__card" ng-repeat="user in vm.users">
         <div class="card__left">

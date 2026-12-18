@@ -4,6 +4,7 @@
 @import url("/css/header.css");
 @import url("/css/users.css");
 @import url("/css/home.css");
+@import url("/css/meetings.css");
 
 :root {
   --border: #ececec;
@@ -57,6 +58,8 @@ body {
   min-height: calc(100dvh - 100px);
   align-content: start;
   position: relative;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
 }
 
 a {

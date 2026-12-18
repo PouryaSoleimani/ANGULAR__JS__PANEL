@@ -3,10 +3,15 @@
   var controllerId = 'MeetingsController';
 
   angular.module('app').controller(controllerId, [
-    "$scope", "$timeout",
-    function ($scope, $timeout) {
+    "$scope", "$timeout", "ModalService",
+    function ($scope, $timeout, ModalService) {
       $scope.vm = {
         loading: true,
+      }
+
+      $scope.vm.showModal = function (modalID) {
+        console.log('meetings modal')
+        ModalService.open(modalID)
       }
 
       $scope.init = function () {

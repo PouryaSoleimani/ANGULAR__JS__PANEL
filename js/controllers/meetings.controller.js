@@ -3,10 +3,11 @@
   var controllerId = 'MeetingsController';
 
   angular.module('app').controller(controllerId, [
-    "$scope", "$timeout", "ModalService", "MeetingsService",
-    function ($scope, $timeout, ModalService, MeetingsService) {
+    "$scope", "$timeout", "ModalService", "MeetingsService", "MeetingsGlobal",
+    function ($scope, $timeout, ModalService, MeetingsService, MeetingsGlobal) {
       $scope.vm = {
         loading: true,
+        MeetingsGlobal: MeetingsGlobal
       }
 
       $scope.vm.showModal = function (modalID) {

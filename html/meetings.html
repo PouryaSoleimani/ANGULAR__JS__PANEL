@@ -4,7 +4,7 @@
 
   <!-- MAIN CONTENT -->
   <div id="meetings__main__content">
-    <!-- NO USERS -->
+    <!-- HEADER -->
     <div class="no_users_header">
       <btn
         ng-click="vm.showModal('add__meeting__modal')"
@@ -15,9 +15,26 @@
       </btn>
     </div>
 
-    <div class="flex flex-col gap-4 justify-center items-center" ng-if="!vm.users.length">
-      <i class="ph-fill ph-desk text-6xl text-zinc-300"></i>
+    <!--  NO MEETINGS FALLBACK -->
+    <div
+      ng-if="!vm.loading && !vm.MeetingsGlobal.meetings.length"
+      class="flex flex-col gap-4 justify-center items-center"
+    >
+      <i class="ph-fill ph-calendar-blank text-6xl text-zinc-300"></i>
       <h4 class="text-xl text-zinc-200">جلسه ای یافت نشد!</h4>
+    </div>
+
+    <!-- MEETINGS BOXES WRAPPER -->
+    <div
+      ng-if="!vm.loading && vm.MeetingsGlobal.meetings.length"
+      class="meetings__boxes__wrapper"
+    >
+      <div class="meeting__box" ng-repeat="item in vm.MeetingsGlobal.meetings">
+        <p>عنوان: &nbsp; {{item.title}}</p>
+        <i class="ph ph-calendar-blank"></i>
+        <span class="separator"></span>
+        <p>زمان برگذاری : ساعت {{item.timehour}}</p>
+      </div>
     </div>
   </div>
 </section>

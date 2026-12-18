@@ -4,6 +4,7 @@
   angular.module('app').service(serviceName, [
     "supabaseClient", "MeetingsGlobal",
     function (supabaseClient, MeetingsGlobal) {
+      
       this.getAllMeetings = async function () {
         try {
           const { data, error } = await supabaseClient
@@ -20,6 +21,7 @@
           console.error('CATCHED ERROR IN GETTING ALL MEETINGS',)
         }
       }
+
       this.insertNewMetting = async function (meetingObject) {
         try {
           const { data, error } = await supabaseClient

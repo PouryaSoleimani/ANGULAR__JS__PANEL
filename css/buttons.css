@@ -113,7 +113,7 @@
   }
 
   &.blue__gradient {
-    background: linear-gradient(to right, #1c6fb4, #763ed0);
+    background: linear-gradient(to right, #1c6fb4, #3e87d0);
     color: white;
   }
 }

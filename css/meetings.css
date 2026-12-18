@@ -1,5 +1,43 @@
 #meetings__main__content {
-  border: 1px solid lightgray;
   display: grid;
   align-items: start;
+  grid-template-rows: auto 1fr;
+  gap: 25px;
+}
+
+.meetings__boxes__wrapper {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.meeting__box {
+  border: 2px solid #cccccc60;
+  padding: 15px;
+  border-radius: 5px;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 10px;
+  transition: all 200ms ease;
+  cursor: pointer;
+
+  i {
+    position: absolute;
+    bottom: -5px;
+    left: -10px;
+    rotate: -10deg;
+    font-size: 90px;
+    color: #cccccc20;
+  }
+
+  .separator {
+    width: 100%;
+    height: 1.5px;
+    background-color: #cccccc50;
+  }
+
+  &:hover {
+    border-color: #33333390;
+  }
 }

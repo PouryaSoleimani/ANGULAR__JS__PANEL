@@ -65,6 +65,12 @@
           requireAuth: true,
           guestOnly: false,
         })
+        .when('/meetings', {
+          templateUrl: '/html/meetings.html',
+          controller: "MeetingsController",
+          requireAuth: true,
+          guestOnly: false,
+        })
         .otherwise({
           redirectTo: "/login",
         });

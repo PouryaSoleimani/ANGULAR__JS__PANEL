@@ -19,8 +19,6 @@ angular.module("app").component("editUserModal", {
       };
 
       $ctrl.$onInit = function () {
-        console.log('on init')
-        console.log('IN MODAL', { selectedUser })
         $ctrl.selectedUser = selectedUser;
       }
 

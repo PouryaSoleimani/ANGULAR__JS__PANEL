@@ -3,8 +3,8 @@
   var controllerId = 'MeetingsController';
 
   angular.module('app').controller(controllerId, [
-    "$scope", "$timeout", "ModalService",
-    function ($scope, $timeout, ModalService) {
+    "$scope", "$timeout", "ModalService", "MeetingsService",
+    function ($scope, $timeout, ModalService, MeetingsService) {
       $scope.vm = {
         loading: true,
       }
@@ -14,11 +14,19 @@
         ModalService.open(modalID)
       }
 
+      $scope.getAllMeetings = async function () {
+        MeetingsService.getAllMeetings();
+      }
+
+      $scope.insertNewMeeting = async function (object) {
+        MeetingsService.insertNewMeeting(object)
+      }
+
       $scope.init = function () {
-        console.log('INIT MEETINGS CONTROLLER');
+        $scope.getAllMeetings();
+
         $timeout(function () {
           $scope.vm.loading = false;
-          console.log('LOADING COMPLETED')
         }, 1000)
       }
 

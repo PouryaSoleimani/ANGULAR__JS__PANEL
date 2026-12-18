@@ -11,8 +11,6 @@
     controller: [function () {
       var $ctrl = this;
       $ctrl.init = function () {
-        console.log('loading component init')
-        console.log('loading in component', $ctrl.loading)
       }
 
       $ctrl.init()

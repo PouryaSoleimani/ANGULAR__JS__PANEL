@@ -18,9 +18,7 @@ angular.module("app").component("btn", {
   },
   controller: function () {
     var $ctrl = this;
-    $ctrl.$onInit = function () {
-      console.log("className:", $ctrl.className);
-    };
+    $ctrl.$onInit = function () { };
     console.log("Button Component Initialized");
   },
 });

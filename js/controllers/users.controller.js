@@ -22,7 +22,6 @@
         true
       );
 
-
       $scope.vm.showModal = function (modalID, isEditMode, user) {
         ModalService.open(modalID);
         console.log('modal open')

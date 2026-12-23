@@ -45,7 +45,7 @@
       this.getMeetings = function () {
         return this.meetings;
       }
-    }])
+   }])
 
   app.config([
     "$routeProvider",

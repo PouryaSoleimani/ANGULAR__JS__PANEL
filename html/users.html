@@ -8,7 +8,12 @@
   <div class="main__content" ng-show="!vm.loading">
     <!-- NO USERS -->
     <div class="no_users_header">
-      <btn ng-click="vm.showModal('add__user__modal')" text="افزودن کاربر جدید" icon="ph-bold ph-plus" class-name="blue__gradient">
+      <btn
+        ng-click="vm.showModal('add__user__modal')"
+        text="افزودن کاربر جدید"
+        icon="ph-bold ph-plus"
+        class-name="blue__gradient"
+      >
       </btn>
     </div>
 
@@ -27,7 +32,10 @@
           <p class="user__card__name">{{user.username}}</p>
         </div>
         <div class="card__right">
-          <button ng-click="vm.showModal('edit__user__modal' , true , user)" class="btn gray">
+          <button
+            ng-click="vm.showModal('edit__user__modal' , true , user)"
+            class="btn gray"
+          >
             <i class="ph-fill ph-pencil-simple"></i>
           </button>
           <button ng-click="vm.deleteUser(user)" class="btn">

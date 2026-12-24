@@ -13,7 +13,7 @@ angular.module("app").component("addUserModal", {
     };
 
     $ctrl.formObject = {
-      username: "",
+      username: "", 
       password: "",
     };
 
@@ -51,4 +51,4 @@ angular.module("app").component("addUserModal", {
     };
   },
 });
-0
+0 

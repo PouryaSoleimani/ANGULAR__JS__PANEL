@@ -28,7 +28,7 @@
         return this.users;
       };
     },
-  ]);
+  ]); 
 
   app.service("MeetingsGlobal", [
     "$rootScope",

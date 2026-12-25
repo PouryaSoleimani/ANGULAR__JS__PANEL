@@ -24,7 +24,7 @@
         }
       };
 
-      this.getUsers = function () {
+      this.getUsers = function () { 
         return this.users;
       };
     },
